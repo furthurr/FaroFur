@@ -1,5 +1,10 @@
 # Cambios de FaroFur
 
+## 0.2.0 — 2026-12-22
+
+- Nueva opción «Buscar actualizaciones» en el panel del menú: avisa si hay una versión más reciente publicada en GitHub y abre la release para instalarla manualmente, sin auto-reemplazo silencioso.
+- «Acerca de FaroFur ↗» abre ahora el repositorio público en GitHub.
+
 ## 0.1.0 — 2026-12-22
 
 - App nativa de menú con faro y estado verde, amarillo o gris, distinguibles también por símbolo y texto.
