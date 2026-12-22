@@ -1,0 +1,11 @@
+# GitHub y entregas futuras
+
+No se ha publicado un repositorio, etiqueta ni release. Antes de publicar: aprobar titularidad, visibilidad, licencia, URL, ID de app y canal. Agregar `LICENSE` solo con la licencia elegida y probar «Acerca de FaroFur ↗» con una cuenta del público previsto. Excluir artefactos, secretos y maqueta privada.
+
+1. Revisar el árbol local y crear el commit inicial cuando se solicite. Crear el repositorio GitHub autorizado `FaroFur`, configurar su remoto verificado y subir `main` solo con aprobación de publicación. No incorporar credenciales al proyecto.
+2. Verificar la primera ejecución de `.github/workflows/ci.yml`: runner `macos-26`, Xcode `26.1` y permisos de lectura. Confirmar que la imagen aún incluye ese Xcode o acordar y fijar otro concreto. Proteger `main` con CI obligatorio. En los PR registrar motivo, pruebas y efecto en energía.
+3. Aplicar SemVer (`0.1.0` prototipo, `0.2.0` MVP, `1.0.0-rc.1` candidata). Mantener `MARKETING_VERSION`, el número de compilación creciente, las notas y la etiqueta anotada `vX.Y.Z` sobre el commit probado. Para candidatas, el sufijo vive en etiqueta y notas; el valor de bundle permanece numérico. No reemplazar artefactos de etiquetas publicadas.
+4. Exigir CI, pruebas de hardware y presupuesto revisado. Si se elige distribución directa, usar Developer ID Application, Hardened Runtime y sello de tiempo. Comprobar firma y permisos; empaquetar un ZIP que preserve la firma, notarizar vía `notarytool`, exigir aceptación, adjuntar y validar el comprobante de la app con `stapler`, reempaquetar y calcular SHA-256 del ZIP final. Sin identidad autorizada no hay distribución externa.
+5. En otra Mac compatible, verificar descarga con cuarentena, Gatekeeper, apertura, actualización y desinstalación, preferencias, ítem de inicio y que la aserción desaparece al salir. Solo con aprobación publicar notas, artefacto, suma, compatibilidad, límites y enlace a la entrega anterior.
+
+Si aparece una regresión: detener distribución, advertir en notas, desactivar y cerrar FaroFur y verificar que libera. Volver al paquete previo verificado si entiende las preferencias actuales; de lo contrario dejar la utilidad cerrada. Revertir el cambio en Git y repetir la validación para una versión nueva.

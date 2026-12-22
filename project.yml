@@ -1,0 +1,52 @@
+name: FaroFur
+options:
+  deploymentTarget:
+    macOS: "13.0"
+  developmentLanguage: es
+  xcodeVersion: "26.1"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  FaroFur:
+    type: application
+    platform: macOS
+    sources:
+      - path: FaroFur
+        excludes: [Info.plist]
+    settings:
+      base:
+        INFOPLIST_FILE: FaroFur/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_BUNDLE_IDENTIFIER: org.farofur.prototype
+        ENABLE_HARDENED_RUNTIME: YES
+  FaroFurTests:
+    type: bundle.unit-test
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - FaroFurTests
+      - FaroFur/Core
+      - FaroFur/Platform/NativePower.swift
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: org.farofur.prototype.tests
+schemes:
+  FaroFur:
+    build:
+      targets:
+        FaroFur: all
+        FaroFurTests: [test]
+    test:
+      config: Debug
+      targets:
+        - FaroFurTests
+    run:
+      config: Debug
+    archive:
+      config: Release

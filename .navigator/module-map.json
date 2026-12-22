@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-22T16:50:29Z",
+  "root": ".",
+  "modules": [
+    {
+      "id": "app",
+      "name": "Arranque FaroFur",
+      "path": "FaroFur",
+      "responsibility": "Compone los controladores y adaptadores y conecta los eventos del proceso.",
+      "kind": "app",
+      "tech": ["Swift", "AppKit"],
+      "entrypoints": ["FaroFur/FaroFurApp.swift", "FaroFur/Info.plist"],
+      "depends_on": ["core", "platform", "ui"]
+    },
+    {
+      "id": "core",
+      "name": "Control y políticas",
+      "path": "FaroFur/Core",
+      "responsibility": "Reconcilia solicitudes, plazos y restricciones de energía; administra preferencias e inicio de sesión a través de contratos.",
+      "kind": "lib",
+      "tech": ["Swift", "Foundation", "Combine"],
+      "entrypoints": ["FaroFur/Core/SessionController.swift", "FaroFur/Core/LoginController.swift"],
+      "depends_on": []
+    },
+    {
+      "id": "platform",
+      "name": "Adaptadores macOS",
+      "path": "FaroFur/Platform",
+      "responsibility": "Adapta aserciones y fuentes de energía de IOKit y el registro gestionado por SMAppService.",
+      "kind": "lib",
+      "tech": ["Swift", "IOKit", "ServiceManagement"],
+      "entrypoints": ["FaroFur/Platform/NativePower.swift", "FaroFur/Platform/SystemLoginService.swift"],
+      "depends_on": ["core"]
+    },
+    {
+      "id": "ui",
+      "name": "Barra de menús",
+      "path": "FaroFur/UI",
+      "responsibility": "Presenta el faro y el panel y traduce las acciones del usuario en operaciones de los controladores.",
+      "kind": "feature",
+      "tech": ["AppKit", "SwiftUI"],
+      "entrypoints": ["FaroFur/UI/FaroStatusItem.swift", "FaroFur/UI/ControlPanel.swift"],
+      "depends_on": ["core"]
+    },
+    {
+      "id": "tests",
+      "name": "Pruebas unitarias",
+      "path": "FaroFurTests",
+      "responsibility": "Verifica el núcleo y el adaptador de energía sin alojar las pruebas en la app.",
+      "kind": "other",
+      "tech": ["XCTest"],
+      "entrypoints": ["FaroFurTests/SessionControllerTests.swift", "FaroFurTests/AdaptersAndTimeTests.swift"],
+      "depends_on": ["core", "platform"],
+      "notes": "Del módulo Platform el target XCTest incluye únicamente NativePower.swift."
+    },
+    {
+      "id": "validation",
+      "name": "Construcción y verificación",
+      "path": "scripts",
+      "responsibility": "Ejecuta el build y XCTest, verifica el binario Release y, por separado, permite sondear el adaptador nativo.",
+      "kind": "other",
+      "tech": ["Bash", "Swift", "Xcode"],
+      "entrypoints": ["scripts/ci.sh", "scripts/check-native-assertion.sh"],
+      "depends_on": ["app", "tests", "core", "platform"]
+    }
+  ]
+}

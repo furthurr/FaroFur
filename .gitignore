@@ -1,0 +1,23 @@
+# Productos, informes y estado local de Xcode
+.build/
+DerivedData/
+build/
+*.xcresult/
+*.xcarchive/
+*.dSYM/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Distribución, credenciales y material privado
+*.zip
+*.dmg
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.provisionprofile
+.env*
+docs/results/
+exec-*.png

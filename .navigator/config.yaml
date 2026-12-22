@@ -1,0 +1,32 @@
+version: 1
+project:
+  name: FaroFur
+  root: .
+layers:
+  context: true
+  module_map: true
+  symbols: false
+  graph: false
+sources:
+  detect_external: true
+  export_agents_md: false
+graph:
+  provider: none
+  path: graph/graph.json
+exclude:
+  - .git/**
+  - .build/**
+  - build/**
+  - DerivedData/**
+  - "**/xcuserdata/**"
+  - "**/.env*"
+  - "**/secrets/**"
+  - "**/credentials*"
+  - "**/*.key"
+  - "**/*.pem"
+  - "**/*.p12"
+  - "**/*.pfx"
+  - "**/*.jks"
+  - "**/*.keystore"
+update:
+  strategy: on_request

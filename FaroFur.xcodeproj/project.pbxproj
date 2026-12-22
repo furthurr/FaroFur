@@ -1,0 +1,471 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03664CCE673A13E7D2D5CD99 /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */; };
+		1A812A81B52C3240B27C28F9 /* SessionControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8034E9151A98EB53572C1FB7 /* SessionControllerTests.swift */; };
+		224C7A4939728C014223BE3A /* FaroStatusItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13C2B3D51ECA99535D119D9A /* FaroStatusItem.swift */; };
+		43E9731F6D3C5388AF66EDC0 /* Timing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79CCEE67C10EEE964FBA20AC /* Timing.swift */; };
+		4AD1B65C0CD0356617281748 /* ControlPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C17B33041E7DCCD9B2D93266 /* ControlPanel.swift */; };
+		51883A1F5B0143386645001F /* PowerPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A21C90F541C3E4891BC39F9 /* PowerPolicy.swift */; };
+		51F956D7BA10246E7D7D42D1 /* NativePower.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72E2649DD7CB54AAB3353A9 /* NativePower.swift */; };
+		532A18B09BFA3442F15575F2 /* LoginController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C741401BA4E33A0427CF17B5 /* LoginController.swift */; };
+		62C107E7E83AA92B969C33A8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4FDD5D6B7AD7D08F80BE97F1 /* Assets.xcassets */; };
+		6428BE94427448E3D4C799E2 /* FaroFurApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A55AE2B46F526D4DCC4076FC /* FaroFurApp.swift */; };
+		70C5BC1459683C1FC12AE1F0 /* SystemLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200CA22AC74ACB39891C474E /* SystemLoginService.swift */; };
+		927180F67C56CF1163D475C9 /* NativePower.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72E2649DD7CB54AAB3353A9 /* NativePower.swift */; };
+		92DE8F965F5C03D53F5AAA63 /* StatusAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7C4CC5048E684AE4E8F4BA /* StatusAppearance.swift */; };
+		99BBCD9427DA7103911E6A50 /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */; };
+		A559BED90206B9AED33E4B31 /* Timing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79CCEE67C10EEE964FBA20AC /* Timing.swift */; };
+		A9939AF284FC60D0EABBAF78 /* LoginController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C741401BA4E33A0427CF17B5 /* LoginController.swift */; };
+		ADCF53025E29E985D08A5422 /* PowerPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A21C90F541C3E4891BC39F9 /* PowerPolicy.swift */; };
+		DBD8CBDA3F0EF3449F2A35FE /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */; };
+		ED70ED8BE710B7B10664245C /* AdaptersAndTimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB750E1B8240A3A0A62EBB7 /* AdaptersAndTimeTests.swift */; };
+		FFE9EF0ACAB072236C70AD3A /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		13C2B3D51ECA99535D119D9A /* FaroStatusItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaroStatusItem.swift; sourceTree = "<group>"; };
+		200CA22AC74ACB39891C474E /* SystemLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemLoginService.swift; sourceTree = "<group>"; };
+		3AB750E1B8240A3A0A62EBB7 /* AdaptersAndTimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptersAndTimeTests.swift; sourceTree = "<group>"; };
+		4FDD5D6B7AD7D08F80BE97F1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		544B82D68145CB9D866ED880 /* FaroFurTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FaroFurTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A21C90F541C3E4891BC39F9 /* PowerPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerPolicy.swift; sourceTree = "<group>"; };
+		5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionController.swift; sourceTree = "<group>"; };
+		79CCEE67C10EEE964FBA20AC /* Timing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timing.swift; sourceTree = "<group>"; };
+		8034E9151A98EB53572C1FB7 /* SessionControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionControllerTests.swift; sourceTree = "<group>"; };
+		838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		A55AE2B46F526D4DCC4076FC /* FaroFurApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaroFurApp.swift; sourceTree = "<group>"; };
+		C17B33041E7DCCD9B2D93266 /* ControlPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPanel.swift; sourceTree = "<group>"; };
+		C741401BA4E33A0427CF17B5 /* LoginController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginController.swift; sourceTree = "<group>"; };
+		D62632FF66CE7EF064A6A879 /* FaroFur.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FaroFur.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D72E2649DD7CB54AAB3353A9 /* NativePower.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativePower.swift; sourceTree = "<group>"; };
+		ED7C4CC5048E684AE4E8F4BA /* StatusAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusAppearance.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		379B623865EB94A4A8FDD208 /* FaroFurTests */ = {
+			isa = PBXGroup;
+			children = (
+				3AB750E1B8240A3A0A62EBB7 /* AdaptersAndTimeTests.swift */,
+				8034E9151A98EB53572C1FB7 /* SessionControllerTests.swift */,
+			);
+			path = FaroFurTests;
+			sourceTree = "<group>";
+		};
+		3E8A42C3624F1DA680CC4944 /* Platform */ = {
+			isa = PBXGroup;
+			children = (
+				D72E2649DD7CB54AAB3353A9 /* NativePower.swift */,
+				200CA22AC74ACB39891C474E /* SystemLoginService.swift */,
+			);
+			path = Platform;
+			sourceTree = "<group>";
+		};
+		47854BE83FB50FB23264E944 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				C741401BA4E33A0427CF17B5 /* LoginController.swift */,
+				5A21C90F541C3E4891BC39F9 /* PowerPolicy.swift */,
+				838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */,
+				5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */,
+				79CCEE67C10EEE964FBA20AC /* Timing.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		65A6D6AB2ABC8F46807985D1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D62632FF66CE7EF064A6A879 /* FaroFur.app */,
+				544B82D68145CB9D866ED880 /* FaroFurTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		913D97FC834EB57BEC94D834 = {
+			isa = PBXGroup;
+			children = (
+				C2A72B1A2E2F80CC89039792 /* FaroFur */,
+				379B623865EB94A4A8FDD208 /* FaroFurTests */,
+				65A6D6AB2ABC8F46807985D1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C2A72B1A2E2F80CC89039792 /* FaroFur */ = {
+			isa = PBXGroup;
+			children = (
+				4FDD5D6B7AD7D08F80BE97F1 /* Assets.xcassets */,
+				A55AE2B46F526D4DCC4076FC /* FaroFurApp.swift */,
+				47854BE83FB50FB23264E944 /* Core */,
+				3E8A42C3624F1DA680CC4944 /* Platform */,
+				DB5F9CF85888E11A410973C3 /* UI */,
+			);
+			path = FaroFur;
+			sourceTree = "<group>";
+		};
+		DB5F9CF85888E11A410973C3 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				C17B33041E7DCCD9B2D93266 /* ControlPanel.swift */,
+				13C2B3D51ECA99535D119D9A /* FaroStatusItem.swift */,
+				ED7C4CC5048E684AE4E8F4BA /* StatusAppearance.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3532A997798A8AE71D3A9B9B /* FaroFur */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78A91899E2B1672C6A3BA696 /* Build configuration list for PBXNativeTarget "FaroFur" */;
+			buildPhases = (
+				900D1BE21660C35C5BFFAACC /* Sources */,
+				61392DD012B774C72FE3E8CC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FaroFur;
+			packageProductDependencies = (
+			);
+			productName = FaroFur;
+			productReference = D62632FF66CE7EF064A6A879 /* FaroFur.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D856C715B0DF787815EA6EEA /* FaroFurTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C81F00CBDE9BA871F7387B83 /* Build configuration list for PBXNativeTarget "FaroFurTests" */;
+			buildPhases = (
+				A6FBE2A653CFB25F44A18CE0 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FaroFurTests;
+			packageProductDependencies = (
+			);
+			productName = FaroFurTests;
+			productReference = 544B82D68145CB9D866ED880 /* FaroFurTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0F46EEA5FA86E208CA3BF0EB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					3532A997798A8AE71D3A9B9B = {
+						ProvisioningStyle = Manual;
+					};
+					D856C715B0DF787815EA6EEA = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 597F8519ABB4FCC03ED66894 /* Build configuration list for PBXProject "FaroFur" */;
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				es,
+			);
+			mainGroup = 913D97FC834EB57BEC94D834;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 65A6D6AB2ABC8F46807985D1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3532A997798A8AE71D3A9B9B /* FaroFur */,
+				D856C715B0DF787815EA6EEA /* FaroFurTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		61392DD012B774C72FE3E8CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				62C107E7E83AA92B969C33A8 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		900D1BE21660C35C5BFFAACC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4AD1B65C0CD0356617281748 /* ControlPanel.swift in Sources */,
+				6428BE94427448E3D4C799E2 /* FaroFurApp.swift in Sources */,
+				224C7A4939728C014223BE3A /* FaroStatusItem.swift in Sources */,
+				A9939AF284FC60D0EABBAF78 /* LoginController.swift in Sources */,
+				51F956D7BA10246E7D7D42D1 /* NativePower.swift in Sources */,
+				51883A1F5B0143386645001F /* PowerPolicy.swift in Sources */,
+				03664CCE673A13E7D2D5CD99 /* Preferences.swift in Sources */,
+				FFE9EF0ACAB072236C70AD3A /* SessionController.swift in Sources */,
+				92DE8F965F5C03D53F5AAA63 /* StatusAppearance.swift in Sources */,
+				70C5BC1459683C1FC12AE1F0 /* SystemLoginService.swift in Sources */,
+				43E9731F6D3C5388AF66EDC0 /* Timing.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A6FBE2A653CFB25F44A18CE0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ED70ED8BE710B7B10664245C /* AdaptersAndTimeTests.swift in Sources */,
+				532A18B09BFA3442F15575F2 /* LoginController.swift in Sources */,
+				927180F67C56CF1163D475C9 /* NativePower.swift in Sources */,
+				ADCF53025E29E985D08A5422 /* PowerPolicy.swift in Sources */,
+				DBD8CBDA3F0EF3449F2A35FE /* Preferences.swift in Sources */,
+				99BBCD9427DA7103911E6A50 /* SessionController.swift in Sources */,
+				1A812A81B52C3240B27C28F9 /* SessionControllerTests.swift in Sources */,
+				A559BED90206B9AED33E4B31 /* Timing.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1742675D80922F1B2181400E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		291129060FDA454BFAEE0938 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = FaroFur/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.farofur.prototype;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		657DC4238255810E63936E96 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		C8FB9954F5FE08F8C3E5BB98 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.farofur.prototype.tests;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		C99A73DD9EF30D18C1298A3C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.farofur.prototype.tests;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		F56A0D21BC2A15B97255ECB1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = FaroFur/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.farofur.prototype;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		597F8519ABB4FCC03ED66894 /* Build configuration list for PBXProject "FaroFur" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1742675D80922F1B2181400E /* Debug */,
+				657DC4238255810E63936E96 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		78A91899E2B1672C6A3BA696 /* Build configuration list for PBXNativeTarget "FaroFur" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				291129060FDA454BFAEE0938 /* Debug */,
+				F56A0D21BC2A15B97255ECB1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C81F00CBDE9BA871F7387B83 /* Build configuration list for PBXNativeTarget "FaroFurTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C99A73DD9EF30D18C1298A3C /* Debug */,
+				C8FB9954F5FE08F8C3E5BB98 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0F46EEA5FA86E208CA3BF0EB /* Project object */;
+}
