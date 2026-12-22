@@ -9,12 +9,20 @@ struct ControlPanel: View {
 
     @Environment(\.openURL) private var openURL
     @State private var editing: EditorPurpose?
+    @State private var updateState: UpdatePanelState = .idle
     @AccessibilityFocusState private var headingFocused: Bool
 
     private enum EditorPurpose: Equatable { case chooseDuration, turnOn }
 
-    // Only populated once the official repository URL is approved.
-    private static let repositoryURL: URL? = nil
+    private enum UpdatePanelState: Equatable {
+        case idle, checking, upToDate, failed
+        case available(tagName: String, releaseURL: URL?)
+
+        var isChecking: Bool { self == .checking }
+    }
+
+    // Official public repository.
+    private static let repositoryURL = URL(string: "https://github.com/furthurr/FaroFur")!
     private let panelWidth: CGFloat = 348
     private let spacing: CGFloat = 12
 
@@ -152,21 +160,60 @@ struct ControlPanel: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                if let url = Self.repositoryURL {
-                    Button("Acerca de FaroFur ↗") { openURL(url) }
-                } else {
-                    Button("Acerca de FaroFur ↗") {}.disabled(true)
-                    Spacer()
-                    Text("Enlace pendiente").font(.caption).foregroundStyle(.secondary)
-                }
-            }
-            .accessibilityElement(children: .combine)
+            Button("Acerca de FaroFur ↗") { openURL(Self.repositoryURL) }
+                .accessibilityHint("Abre el repositorio de FaroFur en el navegador.")
+            Button("Buscar actualizaciones", action: checkForUpdates)
+                .disabled(updateState.isChecking)
+                .accessibilityHint("Consulta GitHub solo al pulsar para saber si hay una versión nueva.")
+            updateStatus
             Button("Cerrar FaroFur", action: quit)
                 .keyboardShortcut("q", modifiers: .command)
         }
         .buttonStyle(.link)
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private var updateStatus: some View {
+        switch updateState {
+        case .idle:
+            EmptyView()
+        case .checking:
+            Text("Buscando actualizaciones…")
+                .font(.caption).foregroundStyle(.secondary)
+        case .upToDate:
+            Text("FaroFur está actualizado")
+                .font(.caption).foregroundStyle(.secondary)
+        case .available(let tagName, let releaseURL):
+            HStack(spacing: 8) {
+                Text("Hay una versión nueva: \(tagName)")
+                    .font(.caption).foregroundStyle(.secondary)
+                if let releaseURL {
+                    Button("Ver la release ↗") { openURL(releaseURL) }
+                        .accessibilityHint("Abre la release en el navegador.")
+                }
+            }
+        case .failed:
+            Text("No se pudo comprobar si hay actualizaciones. Revisa tu conexión e inténtalo de nuevo.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
+    private func checkForUpdates() {
+        Task { @MainActor in
+            updateState = .checking
+            // The installed version comes from the bundle, never hardcoded.
+            let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
+            let outcome = await UpdateChecker().check(currentVersion: currentVersion)
+            switch outcome {
+            case .upToDate:
+                updateState = .upToDate
+            case .updateAvailable(let tagName, let releaseURL):
+                updateState = .available(tagName: tagName, releaseURL: releaseURL)
+            case .failed:
+                updateState = .failed
+            }
+        }
     }
 }
 

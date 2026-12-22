@@ -22,7 +22,7 @@ flowchart LR
     farofur -->|"Lee y escribe preferencias locales"| prefs["macOS · UserDefaults"]
 ```
 
-La app no necesita backend, cliente de red, helper ni LaunchAgent. No comprueba si otros servicios son accesibles. `LSUIElement` declara el tipo de aplicación que corre sin icono en el Dock: [`Info.plist:25–26`](../FaroFur/Info.plist#L25-L26).
+La app no necesita backend, helper ni LaunchAgent, y no comprueba si otros servicios son accesibles. Su único uso de red es la comprobación manual de actualizaciones: al pulsar **Buscar actualizaciones** en el panel consulta la última release pública en GitHub (`FaroFur/Core/UpdateCheck.swift`), sin sondeo en segundo plano, telemetría ni instalación automática. `LSUIElement` declara el tipo de aplicación que corre sin icono en el Dock: [`Info.plist:25–26`](../FaroFur/Info.plist#L25-L26).
 
 ## Responsabilidades y dependencias
 

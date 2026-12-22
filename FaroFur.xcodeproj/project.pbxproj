@@ -19,6 +19,9 @@
 		6428BE94427448E3D4C799E2 /* FaroFurApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A55AE2B46F526D4DCC4076FC /* FaroFurApp.swift */; };
 		70C5BC1459683C1FC12AE1F0 /* SystemLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200CA22AC74ACB39891C474E /* SystemLoginService.swift */; };
 		927180F67C56CF1163D475C9 /* NativePower.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72E2649DD7CB54AAB3353A9 /* NativePower.swift */; };
+		9A8B7C6D5E4F302112345679 /* UpdateCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8B7C6D5E4F302112345678 /* UpdateCheck.swift */; };
+		9A8B7C6D5E4F30211234567A /* UpdateCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8B7C6D5E4F302112345678 /* UpdateCheck.swift */; };
+		9A8B7C6D5E4F30211234567C /* UpdateCheckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8B7C6D5E4F30211234567B /* UpdateCheckTests.swift */; };
 		92DE8F965F5C03D53F5AAA63 /* StatusAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7C4CC5048E684AE4E8F4BA /* StatusAppearance.swift */; };
 		99BBCD9427DA7103911E6A50 /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */; };
 		A559BED90206B9AED33E4B31 /* Timing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79CCEE67C10EEE964FBA20AC /* Timing.swift */; };
@@ -40,6 +43,8 @@
 		79CCEE67C10EEE964FBA20AC /* Timing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timing.swift; sourceTree = "<group>"; };
 		8034E9151A98EB53572C1FB7 /* SessionControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionControllerTests.swift; sourceTree = "<group>"; };
 		838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
+		9A8B7C6D5E4F302112345678 /* UpdateCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheck.swift; sourceTree = "<group>"; };
+		9A8B7C6D5E4F30211234567B /* UpdateCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheckTests.swift; sourceTree = "<group>"; };
 		A55AE2B46F526D4DCC4076FC /* FaroFurApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaroFurApp.swift; sourceTree = "<group>"; };
 		C17B33041E7DCCD9B2D93266 /* ControlPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPanel.swift; sourceTree = "<group>"; };
 		C741401BA4E33A0427CF17B5 /* LoginController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginController.swift; sourceTree = "<group>"; };
@@ -54,6 +59,7 @@
 			children = (
 				3AB750E1B8240A3A0A62EBB7 /* AdaptersAndTimeTests.swift */,
 				8034E9151A98EB53572C1FB7 /* SessionControllerTests.swift */,
+				9A8B7C6D5E4F30211234567B /* UpdateCheckTests.swift */,
 			);
 			path = FaroFurTests;
 			sourceTree = "<group>";
@@ -75,6 +81,7 @@
 				838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */,
 				5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */,
 				79CCEE67C10EEE964FBA20AC /* Timing.swift */,
+				9A8B7C6D5E4F302112345678 /* UpdateCheck.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -221,6 +228,7 @@
 				92DE8F965F5C03D53F5AAA63 /* StatusAppearance.swift in Sources */,
 				70C5BC1459683C1FC12AE1F0 /* SystemLoginService.swift in Sources */,
 				43E9731F6D3C5388AF66EDC0 /* Timing.swift in Sources */,
+				9A8B7C6D5E4F302112345679 /* UpdateCheck.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -236,6 +244,8 @@
 				99BBCD9427DA7103911E6A50 /* SessionController.swift in Sources */,
 				1A812A81B52C3240B27C28F9 /* SessionControllerTests.swift in Sources */,
 				A559BED90206B9AED33E4B31 /* Timing.swift in Sources */,
+				9A8B7C6D5E4F30211234567A /* UpdateCheck.swift in Sources */,
+				9A8B7C6D5E4F30211234567C /* UpdateCheckTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

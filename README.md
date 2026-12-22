@@ -31,7 +31,7 @@ Pulsa el faro en la barra de menús para abrir el panel. **Mantener activa la Ma
 - **Solo con corriente** está activado de inicio. Desconectar la corriente pausa la aserción sin parar el plazo.
 - **Permitir reposo con batería baja** está activado de inicio. Con batería interna, pausa al 20 % o menos y reanuda al 25 % o al volver la corriente, si no queda otra restricción. No ordena el reposo. Una lectura desconocida solo detiene la aserción si se necesita para aplicar una regla. UPS se trata como fuente desconocida hasta validación.
 - **Iniciar al abrir sesión** solicita a macOS abrir FaroFur en segundo plano al iniciar sesión, **sin desplegar el panel ni volver a mantener activa la Mac**. Si pide aprobación, se gestiona en Ajustes del Sistema → General → Ítems de inicio. FaroFur no solicita el registro hasta que pulses ese control.
-- **Acerca de FaroFur ↗** no abre ningún destino por ahora: «Enlace pendiente». **Cerrar FaroFur** termina la app y libera la aserción; cerrar el panel solamente no la libera.
+- **Acerca de FaroFur ↗** abre el repositorio público en el navegador. **Buscar actualizaciones** consulta la última release en GitHub solo al pulsarlo (sin sondeo en segundo plano) y avisa si hay una versión nueva, con un enlace para abrir la release; no descarga ni instala nada automáticamente. **Cerrar FaroFur** termina la app y libera la aserción; cerrar el panel solamente no la libera.
 
 ## Consumo, diagnóstico y retirada
 
