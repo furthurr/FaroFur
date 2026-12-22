@@ -138,7 +138,7 @@ struct ControlPanel: View {
             Toggle("Iniciar al abrir sesión", isOn: Binding(
                 get: { login.status.requested }, set: { login.setEnabled($0) }
             ))
-            .disabled(login.status == .unavailable)
+            .disabled(!login.status.canChange)
             .accessibilityHint("Abre FaroFur sin activar la prevención de reposo.")
             if let guidance = login.status.guidance {
                 Text(guidance).font(.caption).foregroundStyle(.secondary)

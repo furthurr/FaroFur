@@ -1,5 +1,10 @@
 # Cambios de FaroFur
 
+## 0.2.1 — 2026-12-22
+
+- Corrige «Iniciar al abrir sesión»: si macOS todavía no encuentra el ítem, FaroFur permite solicitar el registro desde el interruptor en vez de bloquearlo.
+- Si macOS no confirma el registro, FaroFur lo indica sin mostrar el inicio automático como activado.
+
 ## 0.2.0 — 2026-12-22
 
 - Nueva opción «Buscar actualizaciones» en el panel del menú: avisa si hay una versión más reciente publicada en GitHub y abre la release para instalarla manualmente, sin auto-reemplazo silencioso.

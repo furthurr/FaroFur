@@ -100,6 +100,44 @@ final class AdaptersAndTimeTests: XCTestCase {
     }
 
     @MainActor
+    func testMissingLoginItemCanBeRegisteredOnRequest() async {
+        let adapter = TestLoginService()
+        adapter.status = .notFound
+        let login = LoginController(service: adapter)
+        login.refresh()
+
+        XCTAssertEqual(login.status, .notFound)
+        XCTAssertTrue(login.status.canChange)
+        XCTAssertFalse(login.status.requested)
+        login.setEnabled(false)
+        XCTAssertTrue(adapter.calls.isEmpty)
+
+        adapter.fail = true
+        login.setEnabled(true)
+        XCTAssertEqual(login.status, .notFound)
+        XCTAssertNotNil(login.operationError)
+        XCTAssertTrue(login.status.canChange)
+
+        adapter.fail = false
+        login.setEnabled(true)
+        XCTAssertEqual(adapter.calls, [.register, .register])
+        XCTAssertEqual(login.status, .needsApproval)
+        XCTAssertNil(login.operationError)
+    }
+
+    @MainActor
+    func testUnconfirmedRegistrationDoesNotReportSuccess() async {
+        let adapter = TestLoginService()
+        adapter.status = .notFound
+        adapter.registrationStatus = .notFound
+        let login = LoginController(service: adapter)
+        login.setEnabled(true)
+        XCTAssertEqual(adapter.calls, [.register])
+        XCTAssertFalse(login.status.requested)
+        XCTAssertNotNil(login.operationError)
+    }
+
+    @MainActor
     func testLoginFailuresAndExplicitRemovalReflectSystemState() async {
         let adapter = TestLoginService()
         let login = LoginController(service: adapter)
@@ -129,13 +167,14 @@ private final class TestLoginService: LoginService {
     struct Rejected: Error {}
 
     var status: LoginStatus = .disabled
+    var registrationStatus: LoginStatus = .needsApproval
     var fail = false
     private(set) var calls: [Call] = []
 
     func register() throws {
         calls.append(.register)
         if fail { throw Rejected() }
-        status = .needsApproval
+        status = registrationStatus
     }
 
     func unregister() throws {

@@ -9,7 +9,8 @@ struct SystemLoginService: LoginService {
         case .notRegistered: .disabled
         case .enabled: .enabled
         case .requiresApproval: .needsApproval
-        case .notFound: .unavailable
+        // A missing item can still be registered on explicit user request.
+        case .notFound: .notFound
         @unknown default: .unavailable
         }
     }

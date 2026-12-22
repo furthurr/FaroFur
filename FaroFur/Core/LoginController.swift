@@ -1,14 +1,15 @@
 import Combine
 
 enum LoginStatus: Equatable {
-    case disabled, enabled, needsApproval, unavailable
+    case disabled, enabled, needsApproval, notFound, unavailable
 
     var requested: Bool { self == .enabled || self == .needsApproval }
+    var canChange: Bool { self != .unavailable }
 
     var guidance: String? {
         switch self {
         case .needsApproval: "Autoriza FaroFur en Ajustes del Sistema → General → Ítems de inicio."
-        case .unavailable: "El inicio automático no está disponible. Abre FaroFur desde Aplicaciones."
+        case .unavailable: "macOS informó de un estado de inicio automático que FaroFur no reconoce."
         default: nil
         }
     }
@@ -41,7 +42,7 @@ final class LoginController: ObservableObject {
     func setEnabled(_ enabled: Bool) {
         operationError = nil
         let current = service.status
-        if current != .unavailable, enabled != current.requested {
+        if current.canChange, enabled != current.requested {
             do {
                 if enabled { try service.register() } else { try service.unregister() }
             } catch {
@@ -52,5 +53,8 @@ final class LoginController: ObservableObject {
             }
         }
         status = service.status
+        if enabled, current.canChange, !status.requested, operationError == nil {
+            operationError = "macOS aún no confirma el inicio automático. Comprueba los Ítems de inicio y vuelve a intentar."
+        }
     }
 }
