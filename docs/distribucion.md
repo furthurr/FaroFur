@@ -1,6 +1,6 @@
 # GitHub y entregas futuras
 
-No se ha publicado un repositorio, etiqueta ni release. Antes de publicar: aprobar titularidad, visibilidad, licencia, URL, ID de app y canal. Agregar `LICENSE` solo con la licencia elegida y probar «Acerca de FaroFur ↗» con una cuenta del público previsto. Excluir artefactos, secretos y maqueta privada.
+El repositorio público en GitHub y la release `v0.1.0` están publicados (2026-12-22); no hay distribución externa firmada ni licencia decidida. Antes de distribuir: aprobar titularidad, licencia, ID de app y canal. Agregar `LICENSE` solo con la licencia elegida y probar «Acerca de FaroFur ↗» con una cuenta del público previsto. Excluir artefactos, secretos y maqueta privada.
 
 1. Revisar el árbol local y crear el commit inicial cuando se solicite. Crear el repositorio GitHub autorizado `FaroFur`, configurar su remoto verificado y subir `main` solo con aprobación de publicación. No incorporar credenciales al proyecto.
 2. Verificar la primera ejecución de `.github/workflows/ci.yml`: runner `macos-26`, Xcode `26.1` y permisos de lectura. Confirmar que la imagen aún incluye ese Xcode o acordar y fijar otro concreto. Proteger `main` con CI obligatorio. En los PR registrar motivo, pruebas y efecto en energía.

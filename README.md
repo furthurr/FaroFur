@@ -43,7 +43,7 @@ Para desinstalar: desactiva **Iniciar al abrir sesión** si estaba activado, cie
 
 ## Documentación del proyecto
 
-Este es el prototipo interno `0.1.0`, sin publicación ni licencia decidida.
+Este es el prototipo `0.1.0`, publicado en GitHub como primera release. Aún no hay una licencia decidida; sin `LICENSE` en el repositorio, todos los derechos quedan reservados por defecto.
 
 - [Índice de documentación](docs/README.md): decisiones técnicas, validación y distribución.
 - [Arquitectura](.architecture/README.md): componentes, ciclo de vida de una sesión y persistencia.
