@@ -90,6 +90,9 @@ struct ControlPanel: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
+                Text("Mantén la Mac ventilada y conectada a la corriente.")
+                    .font(.caption).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 if let advice = session.state.advice {
                     Text(advice).font(.caption).foregroundStyle(.secondary)
                 }
@@ -123,9 +126,6 @@ struct ControlPanel: View {
             if let status = session.lidStatus {
                 Text(status).font(.caption).fontWeight(.medium)
             }
-            Text("Mantén la Mac ventilada y conectada a la corriente.")
-                .font(.caption).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
