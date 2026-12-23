@@ -13,12 +13,21 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 20
     env:
-      DEVELOPER_DIR: /Applications/Xcode_26.1.app/Contents/Developer
+      DEVELOPER_DIR: /Applications/Xcode_26.1.1.app/Contents/Developer
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Comprobar la versión fijada
-        run: xcodebuild -version | grep -Fx 'Xcode 26.1'
+        shell: bash
+        run: |
+          printf 'DEVELOPER_DIR=%s\n' "$DEVELOPER_DIR"
+          actual="$(xcodebuild -version)"
+          printf '%s\n' "$actual"
+          expected=$'Xcode 26.1.1\nBuild version 17B100'
+          if [[ "$actual" != "$expected" ]]; then
+            printf 'Se esperaba:\n%s\n' "$expected" >&2
+            exit 1
+          fi
       - name: Compilar Debug y Release y ejecutar XCTest
         run: bash scripts/ci.sh

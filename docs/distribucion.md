@@ -41,7 +41,7 @@ La compilación de distribución incluye el canal de Sparkle. Las compilaciones 
 1. El responsable de distribución provisiona una clave de Sparkle con la herramienta oficial `generate_keys` y conserva la privada en el Llavero. Solo la **pública** se embebe en `Info.plist` mediante el ajuste de Xcode `FAROFUR_SPARKLE_PUBLIC_KEY`. No se guardan claves privadas ni credenciales en el repositorio.
 2. Archiva y exporta con Developer ID mediante Xcode, verificando la firma del bundle y sus componentes Sparkle. Conserva el nombre de la app y el identificador del bundle respecto de la versión que se actualiza. Notariza, adjunta el ticket y crea y valida el ZIP final con `scripts/package-macos.sh` antes de firmarlo para Sparkle.
 3. Genera el [appcast firmado](https://sparkle-project.org/documentation/publishing/) con las herramientas oficiales. Incluye `sparkle:bundleIdentifier` con el ID de la app, el número de compilación creciente como `sparkle:version`, la versión visible como `sparkle:shortVersionString`, el mínimo de macOS, y la URL HTTPS del ZIP de la release exacta. El appcast y el ZIP deben estar firmados; si hay notas externas, también deben estar firmadas. No edites los archivos firmados.
-4. Antes de publicar, prueba en otra Mac una compilación anterior con la misma clave pública contra un canal de prueba: acepta la actualización, comprueba la nueva versión tras relanzar y que se conservan preferencias e inicio de sesión. Prueba también el rechazo de un paquete sin firma válida. Publica primero el ZIP definitivo en GitHub y después el appcast firmado en `updates/appcast.xml` de `main`.
+4. Antes de promover, prueba en otra Mac una compilación anterior con la misma clave pública contra un canal de prueba: acepta la actualización, comprueba la nueva versión tras relanzar y que se conservan preferencias e inicio de sesión. Prueba también el rechazo de un paquete sin firma válida. Sigue el gate de cierre: primero el asset de GitHub, después el appcast firmado en `updates/appcast.xml` de `main` en el mismo ciclo de promoción.
 
 Quienes tengan `v0.2.1` o anterior deberán instalar manualmente el ZIP de distribución de `v0.3.0` una vez. Las siguientes actualizaciones podrán hacerse dentro de FaroFur tras confirmarlas en el panel. No se instala en segundo plano ni sin confirmación.
 
@@ -66,3 +66,21 @@ Con el ZIP **final** ya notarizado y el ticket adjunto a la app antes de empaque
 ```
 
 No publiques si el catálogo no contiene la firma del feed, la firma del ZIP, el identificador de FaroFur y la URL exacta del artefacto. El generador toma el identificador y los requisitos de firma del `Info.plist` del binario, no de los ajustes de tu copia local del proyecto.
+
+## Gate de cierre de release y feed Sparkle
+
+Una publicación en GitHub no completa el ciclo. Sin prueba física satisfactoria, deja únicamente una **prerelease pendiente de promoción** y un catálogo aislado; no cambies el feed público. Con la prueba aprobada, actualiza el feed firmado en el mismo ciclo de promoción y verifica la URL pública sin caché. Si aún sirve la entrada anterior, si los bytes no coinciden o si falla cualquier firma, no declares completada la release.
+
+Ejecuta `scripts/package-macos.sh validate` sobre el ZIP final. Usa también el verificador siguiente (Python 3, macOS y las herramientas oficiales Sparkle de Xcode). El `Info.plist` de referencia debe venir de una build anterior de distribución verificada, no de la candidata. El checksum debe nombrar exactamente el ZIP distribuido.
+
+```sh
+python3 scripts/verify-release.py local \
+  --zip RUTA/FaroFur-0.4.1-macOS.zip --checksum RUTA/FaroFur-0.4.1-macOS.zip.sha256 \
+  --appcast RUTA/appcast.xml --reference-plist REFERENCIA/FaroFur.app/Contents/Info.plist \
+  --sparkle-bin .build/xcode/SourcePackages/artifacts/sparkle/Sparkle/bin \
+  --tag v0.4.1 --version 0.4.1 --build 7
+```
+
+- **`local` antes de publicar:** compara los metadatos extraídos del ZIP con la versión/build esperados, el identificador y la clave pública de referencia. Comprueba nombre, checksum, tamaño, URL HTTPS derivada del tag y entrada del appcast; Sparkle verifica ambas firmas con la cuenta almacenada `FaroFur`.
+- **`published --commit SHA_COMPLETO` después de publicar la prerelease:** además comprueba que el tag oficial apunta al commit esperado y que la release devuelve el ZIP y su checksum en las URLs exactas. Descarga ambos, compara bytes con los locales y exige que la release siga siendo prerelease. No consulta ni actualiza el feed público.
+- **`promoted --commit SHA_COMPLETO` tras la promoción autorizada:** comprueba los mismos assets y exige una release que ya no sea prerelease. Consulta el `SUFeedURL` público con `Cache-Control: no-cache` y un parámetro único; exige que el feed recibido tenga como build más reciente la esperada y vuelva a superar la validación de firmas y del asset. Conserva la salida de los tres controles y la evidencia de la prueba física.
