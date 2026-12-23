@@ -33,6 +33,9 @@ struct ControlPanel: View {
             header
             Divider()
             mainControl
+            if session.hasLid {
+                closedLidControl
+            }
             durationControl
             if let editing {
                 WallTimeEditor(session: session, enableIfOff: editing == .turnOn) {
@@ -107,6 +110,25 @@ struct ControlPanel: View {
         .toggleStyle(.switch)
         .fontWeight(.medium)
         .accessibilityHint("Evita el reposo por inactividad sin impedir el apagado de pantalla.")
+    }
+
+    private var closedLidControl: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Toggle("Mantener activa con la tapa cerrada", isOn: Binding(
+                get: { session.closedLidRequested }, set: { session.setClosedLid($0) }
+            ))
+            .toggleStyle(.switch)
+            .disabled(session.request == nil)
+            .accessibilityHint("Activa primero «Mantener activa la Mac». Solo para esta sesión y con corriente.")
+            if let status = session.lidStatus {
+                Text(status).font(.caption).fontWeight(.medium)
+            }
+            Text(session.closedLidRequested
+                 ? "Bloquea con ⌃⌘Q antes de cerrar la tapa. Mantén la Mac ventilada y conectada a la corriente."
+                 : "Experimental · Solo con corriente y durante esta sesión.")
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
     }
 
     private var durationControl: some View {

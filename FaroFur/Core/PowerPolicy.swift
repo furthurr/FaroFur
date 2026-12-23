@@ -71,3 +71,10 @@ protocol PowerAssertion {
 enum AssertionPresence: Equatable {
     case active, inactive, missing, unknown
 }
+
+@MainActor
+protocol LidSleepControl: AnyObject {
+    var hasLid: Bool { get }
+    func prevent() -> Bool
+    func restore() -> Bool
+}

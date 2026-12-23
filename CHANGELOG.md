@@ -1,5 +1,11 @@
 # Cambios de FaroFur
 
+## 0.4.0-experimental.1 — 2026-12-22
+
+- Añade un modo experimental de tapa cerrada para portátiles Mac. Está desactivado por defecto, se habilita manualmente para cada sesión y solo actúa con alimentación de corriente alterna (CA).
+- El modo aún no se ha validado físicamente. No se garantiza que la Mac siga despierta con la tapa cerrada ni que funcione sin monitor externo. Mantén la Mac sobre una superficie ventilada y no la guardes en una funda o mochila mientras pueda seguir despierta.
+- Compilación 5, destinada a una pre-release de instalación manual. No se ofrece a través del canal estable de Sparkle.
+
 ## 0.3.0 — 2026-12-22
 
 - El panel muestra la versión y el número de compilación instalados.

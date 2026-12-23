@@ -3,6 +3,122 @@ import XCTest
 
 final class SessionControllerTests: XCTestCase {
     @MainActor
+    func testLidRequiresOptInDuringEachLaptopSession() async {
+        let f = Fixture()
+        f.session.setClosedLid(true)
+        f.session.setEnabled(true)
+        f.session.woke()
+        XCTAssertFalse(f.session.closedLidRequested)
+        XCTAssertTrue(f.lid.calls.isEmpty)
+        f.lid.hasLid = false
+        f.session.setClosedLid(true)
+        XCTAssertFalse(f.session.closedLidRequested)
+        f.lid.hasLid = true
+        f.session.setClosedLid(true)
+        XCTAssertNotNil(f.session.lidStatus)
+        f.session.setClosedLid(false)
+        XCTAssertEqual(f.session.state, .active)
+        XCTAssertEqual(f.assertions.live, [1])
+        f.session.setClosedLid(true)
+        f.session.setEnabled(false)
+        f.session.setEnabled(true)
+        XCTAssertFalse(f.session.closedLidRequested)
+        XCTAssertNil(f.session.lidStatus)
+        XCTAssertEqual(f.store.writes, 0)
+        XCTAssertEqual(f.lid.calls, [.prevent, .restore, .prevent, .restore])
+    }
+
+    @MainActor
+    func testLidAlwaysRequiresACWithoutRestrictingNormalIdleProtection() async {
+        let f = Fixture()
+        f.session.setACOnly(false)
+        f.session.setProtectBattery(false)
+        f.session.setEnabled(true)
+        f.session.setClosedLid(true)
+        f.power.snapshot = .init(source: .battery, battery: .percent(85))
+        f.session.refreshPower()
+        XCTAssertEqual(f.session.state, .active)
+        XCTAssertTrue(f.session.closedLidRequested)
+        XCTAssertTrue(f.session.lidStatus?.contains("en pausa") == true)
+        f.power.snapshot = .unknown
+        f.session.refreshPower()
+        XCTAssertEqual(f.lid.calls, [.prevent, .restore])
+        f.power.snapshot = Fixture.external
+        f.session.refreshPower()
+        f.session.woke()
+        f.session.stop()
+        f.session.stop()
+        XCTAssertFalse(f.session.closedLidRequested)
+        XCTAssertEqual(f.lid.calls, [.prevent, .restore, .prevent, .prevent, .restore])
+        XCTAssertEqual(f.assertions.calls, [.acquire, .inspect(1), .release(1)])
+    }
+
+    @MainActor
+    func testLidFollowsPauseAndOriginalDeadline() async {
+        let f = Fixture()
+        f.session.chooseDuration(.hour)
+        f.session.setEnabled(true)
+        f.clock.advance(600)
+        f.session.setClosedLid(true)
+        f.power.snapshot = .init(source: .battery, battery: .percent(80))
+        f.session.refreshPower()
+        XCTAssertEqual(f.session.state, .paused([.needsExternalPower]))
+        XCTAssertEqual(f.lid.calls, [.prevent, .restore])
+        f.power.snapshot = Fixture.external
+        f.session.refreshPower()
+        f.clock.advance(3000)
+        f.clock.fireLast()
+        XCTAssertEqual(f.session.state, .expired)
+        XCTAssertFalse(f.session.closedLidRequested)
+        XCTAssertEqual(f.lid.calls, [.prevent, .restore, .prevent, .restore])
+    }
+
+    @MainActor
+    func testLidFailuresRemainVisibleAndRetryWithoutDuplicatingAssertion() async {
+        let f = Fixture()
+        f.session.setEnabled(true)
+        f.lid.canPrevent = false
+        f.session.setClosedLid(true)
+        XCTAssertEqual(f.session.state, .lidActivationFailed)
+        XCTAssertTrue(f.session.state.canRetry)
+        XCTAssertNil(f.session.lidStatus)
+        f.lid.canPrevent = true
+        f.session.retry()
+        XCTAssertEqual(f.session.state, .active)
+        XCTAssertEqual(f.assertions.live, [1])
+        f.lid.canRestore = false
+        f.session.setEnabled(false)
+        XCTAssertEqual(f.session.state, .lidReleaseUnconfirmed)
+        XCTAssertTrue(f.session.state.canRetry)
+        XCTAssertTrue(f.assertions.live.isEmpty)
+        f.lid.canRestore = true
+        f.session.retry()
+        XCTAssertEqual(f.session.state, .off)
+        XCTAssertEqual(f.lid.calls, [.prevent, .prevent, .restore, .restore])
+    }
+
+    @MainActor
+    func testLidRequiresConfirmedIdleAssertionAndRestoresEvenIfReleaseFails() async {
+        let f = Fixture()
+        f.assertions.nextAcquire = .fail
+        f.session.setEnabled(true)
+        f.session.setClosedLid(true)
+        XCTAssertTrue(f.lid.calls.isEmpty)
+        f.assertions.nextAcquire = .success
+        f.session.retry()
+        f.assertions.reportedPresence = .unknown
+        f.session.woke()
+        XCTAssertEqual(f.session.state, .assertionUnverified)
+        XCTAssertEqual(f.lid.calls, [.prevent, .restore])
+        f.assertions.reportedPresence = .active
+        f.session.retry()
+        f.assertions.canRelease = false
+        f.session.setEnabled(false)
+        XCTAssertEqual(f.session.state, .releaseUnconfirmed)
+        XCTAssertEqual(f.lid.calls, [.prevent, .restore, .prevent, .restore])
+    }
+
+    @MainActor
     func testStartsOffEvenWithSavedPreferencesAndNeverSchedulesIndefinite() async {
         var saved = Preferences()
         saved.duration = .until
@@ -351,14 +467,34 @@ private struct Fixture {
     static let external = PowerSnapshot(source: .external, battery: .absent)
     let power = TestPower()
     let assertions = TestAssertions()
+    let lid = TestLid()
     let clock = TestClock()
     let store: TestPreferences
     let session: SessionController
 
     init(preferences: Preferences = Preferences()) {
         store = TestPreferences(preferences)
-        session = SessionController(clock: clock, store: store, assertions: assertions,
+        session = SessionController(clock: clock, store: store, assertions: assertions, lid: lid,
                                     readPower: { [power] in power.snapshot })
+    }
+}
+
+@MainActor
+private final class TestLid: LidSleepControl {
+    enum Call { case prevent, restore }
+    var calls: [Call] = []
+    var hasLid = true
+    var canPrevent = true
+    var canRestore = true
+
+    func prevent() -> Bool {
+        calls.append(.prevent)
+        return canPrevent
+    }
+
+    func restore() -> Bool {
+        calls.append(.restore)
+        return canRestore
     }
 }
 

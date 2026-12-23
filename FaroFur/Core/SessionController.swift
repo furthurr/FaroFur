@@ -9,6 +9,8 @@ enum SessionState: Equatable {
     case acquireFailed
     case releaseUnconfirmed
     case assertionUnverified
+    case lidActivationFailed
+    case lidReleaseUnconfirmed
 
     var label: String {
         switch self {
@@ -19,6 +21,8 @@ enum SessionState: Equatable {
         case .acquireFailed: "No se pudo activar"
         case .releaseUnconfirmed: "No se pudo confirmar la desactivación"
         case .assertionUnverified: "No se pudo verificar la aserción"
+        case .lidActivationFailed: "No se pudo activar el modo de tapa cerrada"
+        case .lidReleaseUnconfirmed: "No se pudo restaurar el reposo al cerrar la tapa"
         }
     }
 
@@ -28,6 +32,8 @@ enum SessionState: Equatable {
         case .acquireFailed: "macOS no confirmó la aserción. Puedes reintentar."
         case .releaseUnconfirmed: "Puedes reintentar o cerrar FaroFur para terminar el proceso."
         case .assertionUnverified: "FaroFur no creará otra aserción hasta comprobar la anterior."
+        case .lidActivationFailed: "La protección por inactividad sigue activa. Deja la tapa abierta y reintenta."
+        case .lidReleaseUnconfirmed: "Mantén la tapa abierta y reintenta. Si el problema continúa, reinicia la Mac."
         default: nil
         }
     }
@@ -35,7 +41,8 @@ enum SessionState: Equatable {
     var canRetry: Bool {
         switch self {
         case .paused(let limits): limits.contains(.unknownPower)
-        case .acquireFailed, .releaseUnconfirmed, .assertionUnverified: true
+        case .acquireFailed, .releaseUnconfirmed, .assertionUnverified,
+             .lidActivationFailed, .lidReleaseUnconfirmed: true
         default: false
         }
     }
@@ -58,6 +65,7 @@ final class SessionController: ObservableObject {
     @Published private(set) var request: SessionRequest?
     @Published private(set) var preferences: Preferences
     @Published private(set) var power: PowerSnapshot = .unknown
+    @Published private(set) var closedLidRequested = false
     @Published private(set) var preparedUntil: Date?
     @Published private(set) var civilRevision = 0
     private(set) var assertedSince: Date?
@@ -65,6 +73,8 @@ final class SessionController: ObservableObject {
     private let clock: FaroClock
     private let store: PreferencesStore
     private let assertions: PowerAssertion
+    private let lid: LidSleepControl
+    private var lidEngaged = false
     private let readPower: () -> PowerSnapshot
     private var powerPolicy = PowerPolicy()
     private var limits: [PowerLimit] = []
@@ -77,16 +87,30 @@ final class SessionController: ObservableObject {
     private var expirationGeneration = 0
     private var stopped = false
 
-    init(clock: FaroClock, store: PreferencesStore, assertions: PowerAssertion,
+    init(clock: FaroClock, store: PreferencesStore, assertions: PowerAssertion, lid: LidSleepControl,
          readPower: @escaping () -> PowerSnapshot) {
         self.clock = clock
         self.store = store
         self.assertions = assertions
+        self.lid = lid
         self.readPower = readPower
         preferences = store.load()
     }
 
     var now: Date { clock.now }
+    var hasLid: Bool { lid.hasLid }
+
+    var lidStatus: String? {
+        guard closedLidRequested, state != .lidReleaseUnconfirmed else { return nil }
+        if power.source != .external { return "Tapa cerrada en pausa: conecta la corriente." }
+        return state == .active ? "Modo de tapa cerrada activo." : nil
+    }
+
+    func setClosedLid(_ enabled: Bool) {
+        guard !stopped, request != nil, hasLid, enabled != closedLidRequested else { return }
+        closedLidRequested = enabled
+        refreshPower()
+    }
 
     // False means the caller should present the wall-time confirmation instead.
     @discardableResult
@@ -264,6 +288,7 @@ final class SessionController: ObservableObject {
     }
 
     private func endRequest() {
+        if closedLidRequested { closedLidRequested = false }
         if request != nil { request = nil }
         invalidateExpiration()
     }
@@ -285,6 +310,30 @@ final class SessionController: ObservableObject {
     }
 
     private func reconcile(verify: Bool = false) {
+        let base = reconcileAssertion(verify: verify)
+        let needsLid = base == .active && closedLidRequested && power.source == .external
+        if (!needsLid || state == .lidReleaseUnconfirmed) && !restoreLidIfNeeded() { return }
+        if needsLid {
+            guard lid.prevent() else {
+                if restoreLidIfNeeded() { publish(.lidActivationFailed) }
+                return
+            }
+            lidEngaged = true
+        }
+        publish(base)
+    }
+
+    private func restoreLidIfNeeded() -> Bool {
+        guard lidEngaged else { return true }
+        guard lid.restore() else {
+            publish(.lidReleaseUnconfirmed)
+            return false
+        }
+        lidEngaged = false
+        return true
+    }
+
+    private func reconcileAssertion(verify: Bool) -> SessionState {
         let wantsAssertion = request != nil && limits.isEmpty && !stopped
         if let id = assertionID {
             if verify || cleanupPending || verificationPending {
@@ -300,23 +349,21 @@ final class SessionController: ObservableObject {
                     clearAssertion()
                 } else {
                     cleanupPending = true
-                    publish(.releaseUnconfirmed)
-                    return
+                    return .releaseUnconfirmed
                 }
             }
         }
 
         guard wantsAssertion else {
-            publish(request == nil ? idleState : .paused(limits))
-            return
+            return request == nil ? idleState : .paused(limits)
         }
         if assertionID == nil {
-            guard let id = assertions.acquire(), id != 0 else { publish(.acquireFailed); return }
+            guard let id = assertions.acquire(), id != 0 else { return .acquireFailed }
             assertionID = id
             assertedSince = clock.now
             assertedAtElapsed = clock.elapsed
         }
-        publish(verificationPending ? .assertionUnverified : .active)
+        return verificationPending ? .assertionUnverified : .active
     }
 
     private func clearAssertion() {

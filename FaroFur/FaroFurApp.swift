@@ -4,6 +4,10 @@ import AppKit
 enum FaroFurApp {
     @MainActor
     static func main() {
+        if CommandLine.arguments.dropFirst() == [LidSleepGuard.argument] {
+            LidSleepGuard.run()
+            return
+        }
         let app = NSApplication.shared
         let delegate = AppDelegate()
         app.delegate = delegate
@@ -18,6 +22,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         clock: SystemFaroClock(),
         store: DefaultsPreferencesStore(defaults: .standard),
         assertions: IOKitAssertion(),
+        lid: NativeLidSleep(),
         readPower: { [power] in power.read() }
     )
     private let login = LoginController(service: SystemLoginService())
@@ -30,6 +35,10 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
 
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(didWake), name: NSWorkspace.didWakeNotification, object: nil
+        )
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(displaysChanged), name: NSApplication.didChangeScreenParametersNotification,
+            object: nil
         )
         for name in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange] {
             NotificationCenter.default.addObserver(self, selector: #selector(civilTimeChanged), name: name, object: nil)
@@ -50,6 +59,10 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
             power.start()
             session.woke()
         }
+    }
+
+    @objc private func displaysChanged(_ notification: Notification) {
+        if session.closedLidRequested { session.refreshPower() }
     }
 
     @objc nonisolated private func civilTimeChanged(_ notification: Notification) {

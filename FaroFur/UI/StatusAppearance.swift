@@ -56,7 +56,7 @@ enum StatusText {
 
     static func accessibilitySummary(_ session: SessionController) -> String {
         let deadline = session.estimatedEnd().map { "Vence el \(dateAndZone($0))" }
-        return [title(session), session.state.advice, deadline].compactMap { $0 }.joined(separator: ". ")
+        return [title(session), session.state.advice, session.lidStatus, deadline].compactMap { $0 }.joined(separator: ". ")
     }
 
     static func shortTime(_ date: Date, zone: TimeZone = .current) -> String {

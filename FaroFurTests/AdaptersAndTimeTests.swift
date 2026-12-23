@@ -1,8 +1,74 @@
 import Foundation
 import IOKit.ps
+import IOKit.pwr_mgt
 import XCTest
 
 final class AdaptersAndTimeTests: XCTestCase {
+    @MainActor
+    func testLidAdapterLeavesPreexistingAndNativeDesktopPoliciesAlone() async {
+        var values = [kAppleClamshellStateKey: false, kAppleClamshellCausesSleepKey: false]
+        let lid = NativeLidSleep(property: { values[$0] },
+                                 apply: { XCTFail("Unexpected override"); return false },
+                                 reset: { XCTFail("Unexpected reset"); return false },
+                                 startGuard: { XCTFail("Unexpected guard"); return nil })
+        XCTAssertTrue(lid.hasLid)
+        XCTAssertFalse(lid.prevent())
+        values["DesktopMode"] = false
+        XCTAssertFalse(lid.prevent())
+        XCTAssertTrue(lid.restore())
+        values["DesktopMode"] = true
+        XCTAssertTrue(lid.prevent())
+        XCTAssertTrue(lid.restore())
+    }
+
+    @MainActor
+    func testLidAdapterKeepsOneGuardUntilConfirmedReset() async {
+        var values = [kAppleClamshellStateKey: false, kAppleClamshellCausesSleepKey: true, "DesktopMode": false]
+        var events: [String] = []
+        var canReset = false
+        var canApply = false
+        let lid = NativeLidSleep(property: { values[$0] },
+                                 apply: { events.append("apply"); return canApply },
+                                 reset: { events.append("reset"); return canReset },
+                                 startGuard: {
+                                     events.append("start")
+                                     return { events.append("finish") }
+                                 })
+        XCTAssertFalse(lid.prevent())
+        XCTAssertTrue(lid.restore())
+        XCTAssertEqual(events, ["start", "apply", "finish"])
+        events.removeAll()
+        canApply = true
+        XCTAssertTrue(lid.prevent())
+        values[kAppleClamshellCausesSleepKey] = false
+        XCTAssertTrue(lid.prevent())
+        XCTAssertFalse(lid.restore())
+        XCTAssertEqual(events, ["start", "apply", "apply", "reset"])
+        canReset = true
+        XCTAssertTrue(lid.restore())
+        XCTAssertTrue(lid.restore())
+        XCTAssertEqual(events, ["start", "apply", "apply", "reset", "reset", "finish"])
+        events.removeAll()
+        XCTAssertTrue(lid.prevent(), "An old registry value from our own override can outlive the reset")
+        values["DesktopMode"] = true
+        XCTAssertTrue(lid.prevent())
+        XCTAssertTrue(lid.restore())
+        XCTAssertEqual(events, ["start", "apply", "finish"])
+    }
+
+    func testLidGuardRecoversOnlyIfAppDisappearsWhileArmed() throws {
+        func needsRecovery(_ bytes: [UInt8]) throws -> Bool {
+            let pipe = Pipe()
+            try pipe.fileHandleForWriting.write(contentsOf: Data(bytes))
+            try pipe.fileHandleForWriting.close()
+            return LidSleepGuard.needsRecovery(input: pipe.fileHandleForReading)
+        }
+        XCTAssertFalse(try needsRecovery([]))
+        XCTAssertFalse(try needsRecovery([2]))
+        XCTAssertTrue(try needsRecovery([1]))
+        XCTAssertFalse(try needsRecovery([1, 2]))
+    }
+
     func testWallTimeAtMidnightAndPastTimeRollToTomorrow() throws {
         let utc = calendar(in: "UTC")
         let now = date("2026-02-01T23:59:40Z")
