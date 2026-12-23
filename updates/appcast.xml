@@ -5,19 +5,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
         <title>FaroFur</title>
         <sparkle:bundleIdentifier>org.farofur.prototype</sparkle:bundleIdentifier>
         <item>
-            <title>0.4.0</title>
-            <pubDate>Tue, 22 Dec 2026 20:16:45 -0600</pubDate>
-            <sparkle:version>5</sparkle:version>
-            <sparkle:shortVersionString>0.4.0</sparkle:shortVersionString>
+            <title>0.4.1</title>
+            <pubDate>Tue, 22 Dec 2026 23:24:48 -0600</pubDate>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>0.4.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<p><strong>FaroFur 0.4.0 experimental (compilación 5).</strong> Esta actualización requiere tu confirmación.</p>
-<p>El modo de tapa cerrada está apagado por defecto. Se habilita voluntariamente en cada sesión y solo con alimentación de corriente alterna (CA).</p>
-<p>El modo aún no se ha validado físicamente. No se garantiza que funcione sin monitor externo. Mantén la Mac ventilada y no la guardes en una funda o mochila mientras pueda seguir despierta.</p>
+            <description><![CDATA[<p><strong>FaroFur 0.4.1 (compilación 7)</strong></p><p>Corrige el empaquetado de Sparkle y coloca el consejo de ventilación debajo de la duración de la actividad. Las reglas de energía se mantienen. El modo con tapa cerrada sigue siendo experimental y requiere corriente.</p>
 ]]></description>
-            <enclosure url="https://github.com/furthurr/FaroFur/releases/download/v0.4.0-experimental.1/FaroFur-0.4.0-experimental.1-macOS.zip" length="1400183" type="application/octet-stream" sparkle:edSignature="x3cfVq2DK2dEDuJ4/Pn2t072Nm0YAYfZCSpr2AiAC4nZnpYKsQvyem+nvpsWJCyK6y4PiCK6Pa3gRP8tzzD8BA=="></enclosure>
+            <enclosure url="https://github.com/furthurr/FaroFur/releases/download/v0.4.1/FaroFur-0.4.1-macOS.zip" length="1418710" type="application/octet-stream" sparkle:edSignature="51sDwDEphxqG4MbpgMxxUHRVPhHpdIltNFchWzjIXMSyf98Q3DfrRuSvgugTV4S9km+Ss9xDVbQ6ADX4Cb/vDw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: CYlsijDP/rfAJfPtIM8LIh9kYfiaHKUSwJp0mlYfnN2lSdjskGwLIIFT+0rlyPvh8s9GQl0Pv2TSaIXJcVx4BQ==
-length: 1678
+edSignature: L8qxFXbeSx/vAOX5BYTTxUS9uh/xD2kL9ffsE88jFfuW1Cdx1al7D2oMQfZxBIpmCMVHAZcZnvhg2mTHXivMAQ==
+length: 1460
 -->

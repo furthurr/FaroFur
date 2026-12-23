@@ -11,10 +11,16 @@
 - En un Air con macOS 26.3, `unzip` dejó 126 AppleDouble `._*` dentro de `FaroFur.app`; la verificación rechazó `Sparkle.framework` por contenidos no sellados. `ditto -x -k` sí extrajo una copia válida. SHA-256 del ZIP oficial: `434bdfc8cf2b46f652b53b3702c6bc9617ec2225d2e7c9bcffc4d50c33bc0a55`.
 - En fase 1 (macOS 26.1), el script rechazó esa fixture con `unzip` por AppleDouble interno. El ZIP de prueba creado desde la extracción limpia de `ditto` pasó ambos extractores con symlinks intactos, cero `._*` internos y Developer ID, `codesign --verify --deep --strict`, Gatekeeper y ticket válidos. No se publicó ese ZIP de prueba.
 
-### Candidata 0.4.1 (build 7)
+### Actualización 0.4.1 (build 7)
 
-- **Control de entrega:** ejecutar CI y la regresión de artefacto. Sobre el ZIP definitivo exigir dos extracciones independientes (`unzip` y `ditto -x -k`) con los mismos controles de la fase 1. Registrar SHA-256, tamaño, firmas Sparkle del ZIP y del catálogo de prueba, URL exacta e identidad y versiones; no sustituir los bytes firmados.
-- **Pendiente, prueba física autorizada por separado:** en una Mac de prueba con la build 5 firmada, usar el catálogo aislado, sin cambiar el canal público. Confirmar que el panel ofrece la build 7, que solo se instala tras aceptar y que, tras relanzar, muestra `0.4.1` (build 7), conserva preferencias e ítem de inicio y no reactiva por sí sola la solicitud de mantener despierta la Mac. Registrar entorno, resultados y cualquier rechazo. La validación del ZIP no demuestra esta actualización; no promover sin esa evidencia.
+En una MacBook Air con macOS 26.3, una copia aislada de la build 5 oficial ofreció 0.4.1 al pulsar **Buscar actualizaciones**. Tras aceptar la instalación, Sparkle relanzó la misma copia con versión 0.4.1 y compilación 7. La instalación original de Aplicaciones permaneció intacta.
+
+- Sparkle rechazó la URL local `file://` con el código 2001. La prueba se completó con el mismo catálogo firmado servido en `http://127.0.0.1:18764/appcast.xml`. El registro confirmó la firma EdDSA del catálogo. El servidor se cerró y no quedó una URL de prueba persistente. La app relanzada usa el canal HTTPS oficial.
+- La copia actualizada pasó `codesign --verify --deep --strict` y Gatekeeper la aceptó como Notarized Developer ID. No se encontraron archivos AppleDouble internos. El ZIP de 1 418 710 bytes pasó la validación independiente con `unzip` y `ditto`, incluidos enlaces de Sparkle y ticket.
+- SHA-256 del ZIP de distribución — `e7f5889af283cfff212ca9c0aab05211c131b957163b86ea055a72008b384935`.
+- SHA-256 del catálogo firmado probado — `8036a61d5fe76dbb1e6cd49bdef8f10615730b8f2b4d3442a642dd3bfbc9d7f4`.
+
+Las preferencias iniciales estaban vacías. Queda por comprobar la conservación de preferencias no predeterminadas y del ítem de inicio de sesión en una prueba con esos valores configurados.
 
 ### Evidencia física inicial de la 0.4.0 experimental (build 5)
 

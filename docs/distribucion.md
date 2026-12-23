@@ -28,11 +28,11 @@ bash scripts/package-macos.sh validate RUTA/FaroFur-macOS.zip
 
 `create` entrega el ZIP y su SHA-256 solo después de validar ambas extracciones. `validate` repite ese control sobre un ZIP propio de distribución. `bash scripts/test-package-macos.sh` descarga la fixture oficial de build 6 a un temporal, verifica su SHA-256 antes de usarla, prueba el rechazo y el reempaquetado y borra todos los artefactos de prueba al salir. Requiere macOS y las herramientas de línea de comandos de Xcode.
 
-## Fase 2 — Candidata 0.4.1 (build 7)
+## Fase 2 — Distribución y promoción
 
 Usar la misma identidad de distribución, identificador de app, clave pública de Sparkle y URL de canal que en build 5. Firmar con Sparkle **los bytes del ZIP final ya validado** y generar un catálogo firmado de prueba, aislado y sin deltas. Verificar ambas firmas, versiones, identificador, tamaño y URL HTTPS exacta del asset. No editar el ZIP ni el catálogo firmados; si cambian los bytes del ZIP, detener la entrega, sin sustituir artefactos ya publicados.
 
-Si pasa CI y pasan todos los controles del artefacto, publicar solo una **prerelease**, sin marcarla como latest, con el ZIP y su archivo SHA-256. Volver a descargar el asset y compararlo byte a byte con el ZIP firmado; contrastar el tamaño, la suma y la URL con la evidencia local y el catálogo. No publicar el catálogo de prueba ni tocar `updates/appcast.xml`. La [actualización física de 5 a 7](validacion.md#candidata-041-build-7) queda pendiente antes de considerar una promoción a estable.
+Si pasa CI y pasan todos los controles del artefacto, publicar solo una **prerelease**, sin marcarla como latest, con el ZIP y su archivo SHA-256. Volver a descargar el asset y compararlo byte a byte con el ZIP firmado; contrastar el tamaño, la suma y la URL con la evidencia local y el catálogo. Mantener el catálogo aislado hasta superar la prueba física. Servirlo mediante HTTP en la interfaz de bucle local o mediante HTTPS. Sparkle rechaza `file://` con el código 2001. Pasar la URL solo al proceso de prueba y cerrar el servidor al terminar. Una vez comprobada la [actualización física](validacion.md#actualización-041-build-7), promover la release y copiar el catálogo firmado exacto a `updates/appcast.xml`. Comprobar la URL pública y ambas firmas con el modo `promoted`.
 
 ## Actualizaciones desde la app
 

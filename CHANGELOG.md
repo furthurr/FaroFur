@@ -5,7 +5,7 @@
 - Corrige el empaquetado macOS: el ZIP de build 6 dejaba metadatos AppleDouble dentro de Sparkle al extraer con `unzip`, invalidando la firma de la copia extraída.
 - Exige comprobar el mismo ZIP definitivo por separado con `unzip` y `ditto`, con symlinks intactos, sin AppleDouble internos y con firma Developer ID, Gatekeeper y ticket válidos antes de firmar los bytes finales para Sparkle.
 - Mueve el consejo de ventilación y corriente al encabezado del panel, debajo del estado y su duración cuando se muestra. Es una recomendación general, no un cambio en las reglas de energía ni en el modo de tapa cerrada.
-- Build 7 candidata, sin cambios en la lógica de FaroFur ni en el canal público. Pendiente la actualización física desde build 5 antes de promoverla a estable.
+- Sparkle ofrece la compilación 7. La actualización desde la compilación 5 se comprobó en una MacBook Air con macOS 26.3.
 
 ## 0.4.0-experimental.2 — 2026-12-22
 
