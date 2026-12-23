@@ -2,6 +2,8 @@
 
 FaroFur es una app nativa de la barra de menús de macOS. Evita el **reposo por inactividad de la Mac**, sin impedir el protector de pantalla, el apagado del monitor ni el bloqueo. No mueve el puntero, no desbloquea la sesión y no configura ni comprueba SSH, Tailscale o ChatGPT. El faro verde informa sobre energía, no sobre conectividad.
 
+![Panel de FaroFur en la barra de menús de macOS, con el indicador verde y «Mantener activa la Mac» activado](./sample.avif)
+
 ## Instalación y actualización
 
 1. Descarga el ZIP de macOS desde [GitHub Releases](https://github.com/furthurr/FaroFur/releases). El paquete de distribución de **v0.3.0** está firmado con Developer ID y notarizado por Apple; sirve para Apple Silicon e Intel.
