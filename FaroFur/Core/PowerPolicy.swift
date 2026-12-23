@@ -72,9 +72,14 @@ enum AssertionPresence: Equatable {
     case active, inactive, missing, unknown
 }
 
+enum LidPosition: Equatable {
+    case open, closed, unknown
+}
+
 @MainActor
 protocol LidSleepControl: AnyObject {
     var hasLid: Bool { get }
+    var lidPosition: LidPosition { get }
     func prevent() -> Bool
     func restore() -> Bool
 }

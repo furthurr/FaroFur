@@ -74,18 +74,51 @@ final class SessionControllerTests: XCTestCase {
     }
 
     @MainActor
-    func testLidFailuresRemainVisibleAndRetryWithoutDuplicatingAssertion() async {
+    func testLidOpenWaitClosedFailureTransitionAndRestoreFailure() async {
         let f = Fixture()
         f.session.setEnabled(true)
         f.lid.canPrevent = false
+
+        // Open lid: the idle assertion remains confirmed, but the lid
+        // override is not needed yet, so its absence is not an error.
+        f.lid.lidPosition = .open
         f.session.setClosedLid(true)
+        XCTAssertEqual(f.session.state, .active)
+        XCTAssertTrue(f.session.closedLidRequested)
+        XCTAssertNil(f.session.lidStatus)
+        XCTAssertFalse(f.session.state.canRetry)
+        XCTAssertEqual(f.assertions.live, [1])
+
+        // Closed lid: the override is needed now, so failure is visible.
+        f.lid.lidPosition = .closed
+        f.session.refreshPower()
         XCTAssertEqual(f.session.state, .lidActivationFailed)
         XCTAssertTrue(f.session.state.canRetry)
         XCTAssertNil(f.session.lidStatus)
-        f.lid.canPrevent = true
-        f.session.retry()
-        XCTAssertEqual(f.session.state, .active)
         XCTAssertEqual(f.assertions.live, [1])
+
+        // Unknown position remains conservative and visible.
+        f.lid.lidPosition = .unknown
+        f.session.refreshPower()
+        XCTAssertEqual(f.session.state, .lidActivationFailed)
+        XCTAssertTrue(f.session.state.canRetry)
+
+        // Returning to an open lid restores the normal waiting behaviour.
+        f.lid.lidPosition = .open
+        f.session.refreshPower()
+        XCTAssertEqual(f.session.state, .active)
+        XCTAssertNil(f.session.lidStatus)
+        XCTAssertFalse(f.session.state.canRetry)
+
+        // Closing again with a successful prevent() confirms the override.
+        f.lid.canPrevent = true
+        f.lid.lidPosition = .closed
+        f.session.refreshPower()
+        XCTAssertEqual(f.session.state, .active)
+        XCTAssertEqual(f.session.lidStatus, "Modo de tapa cerrada activo.")
+        XCTAssertEqual(f.assertions.live, [1])
+
+        // A failed restore stays visible until it succeeds.
         f.lid.canRestore = false
         f.session.setEnabled(false)
         XCTAssertEqual(f.session.state, .lidReleaseUnconfirmed)
@@ -94,7 +127,7 @@ final class SessionControllerTests: XCTestCase {
         f.lid.canRestore = true
         f.session.retry()
         XCTAssertEqual(f.session.state, .off)
-        XCTAssertEqual(f.lid.calls, [.prevent, .prevent, .restore, .restore])
+        XCTAssertEqual(f.lid.calls, [.prevent, .prevent, .prevent, .prevent, .prevent, .restore, .restore])
     }
 
     @MainActor
@@ -484,6 +517,7 @@ private final class TestLid: LidSleepControl {
     enum Call { case prevent, restore }
     var calls: [Call] = []
     var hasLid = true
+    var lidPosition: LidPosition = .open
     var canPrevent = true
     var canRestore = true
 

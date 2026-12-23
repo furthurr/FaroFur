@@ -22,6 +22,21 @@ final class AdaptersAndTimeTests: XCTestCase {
     }
 
     @MainActor
+    func testLidAdapterReportsOpenClosedAndUnknownPosition() async {
+        var values: [String: Bool] = [kAppleClamshellStateKey: false]
+        let lid = NativeLidSleep(property: { values[$0] },
+                                 apply: { XCTFail("Unexpected override"); return false },
+                                 reset: { XCTFail("Unexpected reset"); return false },
+                                 startGuard: { XCTFail("Unexpected guard"); return nil })
+        XCTAssertTrue(lid.hasLid)
+        XCTAssertEqual(lid.lidPosition, .open)
+        values[kAppleClamshellStateKey] = true
+        XCTAssertEqual(lid.lidPosition, .closed)
+        values.removeValue(forKey: kAppleClamshellStateKey)
+        XCTAssertEqual(lid.lidPosition, .unknown)
+    }
+
+    @MainActor
     func testLidAdapterKeepsOneGuardUntilConfirmedReset() async {
         var values = [kAppleClamshellStateKey: false, kAppleClamshellCausesSleepKey: true, "DesktopMode": false]
         var events: [String] = []

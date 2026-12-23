@@ -123,9 +123,7 @@ struct ControlPanel: View {
             if let status = session.lidStatus {
                 Text(status).font(.caption).fontWeight(.medium)
             }
-            Text(session.closedLidRequested
-                 ? "Bloquea con ⌃⌘Q antes de cerrar la tapa. Mantén la Mac ventilada y conectada a la corriente."
-                 : "Experimental · Solo con corriente y durante esta sesión.")
+            Text("Mantén la Mac ventilada y conectada a la corriente.")
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }

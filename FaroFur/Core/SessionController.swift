@@ -103,7 +103,8 @@ final class SessionController: ObservableObject {
     var lidStatus: String? {
         guard closedLidRequested, state != .lidReleaseUnconfirmed else { return nil }
         if power.source != .external { return "Tapa cerrada en pausa: conecta la corriente." }
-        return state == .active ? "Modo de tapa cerrada activo." : nil
+        guard lidEngaged, state == .active else { return nil }
+        return "Modo de tapa cerrada activo."
     }
 
     func setClosedLid(_ enabled: Bool) {
@@ -314,8 +315,14 @@ final class SessionController: ObservableObject {
         let needsLid = base == .active && closedLidRequested && power.source == .external
         if (!needsLid || state == .lidReleaseUnconfirmed) && !restoreLidIfNeeded() { return }
         if needsLid {
+            let lidPosition = lid.lidPosition
             guard lid.prevent() else {
-                if restoreLidIfNeeded() { publish(.lidActivationFailed) }
+                if restoreLidIfNeeded() {
+                    // With the lid open the override is not needed yet, so an
+                    // unconfirmed prevent() is a normal retryable wait. A
+                    // closed (or unknown) lid needs the override now.
+                    publish(lidPosition == .open ? base : .lidActivationFailed)
+                }
                 return
             }
             lidEngaged = true

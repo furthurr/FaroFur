@@ -57,6 +57,11 @@ final class NativeLidSleep: LidSleepControl {
         self.startGuard = startGuard
     }
 
+    var lidPosition: LidPosition {
+        guard hasLid, let closed = property(kAppleClamshellStateKey) else { return .unknown }
+        return closed ? .closed : .open
+    }
+
     func prevent() -> Bool {
         guard hasLid, let desktop = property("DesktopMode") else { return false }
         // Called only on AC. In native desktop mode macOS owns the policy.

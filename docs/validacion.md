@@ -5,6 +5,12 @@
 1. `bash scripts/ci.sh`: Debug, Release universal y XCTest sin abrir FaroFur. Los dobles cubren arranque en gris, cambios de energía, batería 20/25, datos ausentes y UPS, límites simultáneos, vencimiento en reposo, plazos reemplazados, horario de verano, errores de IOKit y el contrato de inicio de sesión.
 2. `bash scripts/check-native-assertion.sh --run`: opcional y explícita. Un proceso de prueba de vida corta usa el adaptador real de producción. Cada ciclo comprueba línea base vacía, una única aserción de reposo del sistema (no de pantalla) y ausencia tras liberar. Usa limpieza de respaldo al fallar y no registra un ítem de inicio, no arranca la app y no ordena reposo. No equivale a la prueba de salida forzada de la app.
 
+### Evidencia física inicial de la 0.4.0 experimental (build 5)
+
+- Pedro confirmó en su Mac que, con el modo de tapa cerrada activado, cerrar la tapa mantuvo la Mac despierta; al reabrirla, el panel mostró estado verde y «Modo de tapa cerrada activo». No se registraron el modelo, la versión de macOS ni los controles de restauración, por lo que no valida otros equipos.
+- Con la tapa abierta, la build 5 mostró «No se pudo activar el modo de tapa cerrada» aunque la protección por inactividad seguía activa. Ese falso error motivó distinguir solicitud, confirmación y posición de la tapa: abierta sin confirmar no es error; cerrada o desconocida sin confirmar, y la restauración fallida, sí se muestran.
+- La corrección de ese comportamiento queda pendiente de prueba en una build posterior.
+
 ### Evidencia del prototipo 0.1.0
 
 - macOS 26.1 (25B78), `arm64`, Xcode 26.1 (17B55): compilación Debug y Release, 27 pruebas sin fallos. Release contiene `arm64` y `x86_64`, ambos con mínimo 13.0.
