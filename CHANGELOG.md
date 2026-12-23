@@ -1,5 +1,11 @@
 # Cambios de FaroFur
 
+## 0.4.0-experimental.2 — 2026-12-22
+
+- Corrige el estado con la tapa abierta: si el override de tapa cerrada aún no está confirmado, ya no se presenta como error mientras la protección por inactividad sí está activa. Con la tapa cerrada o desconocida, el fallo sigue visible; igual que una restauración no confirmada.
+- Retira la instrucción de bloqueo manual. El texto bajo el interruptor es solo «Mantén la Mac ventilada y conectada a la corriente.».
+- El modo sigue siendo experimental, manual por sesión y solo con corriente alterna. La prueba física inicial se hizo en una Mac; no se garantiza en otros modelos ni sin monitor externo.
+
 ## 0.4.0-experimental.1 — 2026-12-22
 
 - Añade un modo experimental de tapa cerrada para portátiles Mac. Está desactivado por defecto, se habilita manualmente para cada sesión y solo actúa con alimentación de corriente alterna (CA).
