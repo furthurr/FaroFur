@@ -4,6 +4,17 @@
 
 1. `bash scripts/ci.sh`: Debug, Release universal y XCTest sin abrir FaroFur. Los dobles cubren arranque en gris, cambios de energía, batería 20/25, datos ausentes y UPS, límites simultáneos, vencimiento en reposo, plazos reemplazados, horario de verano, errores de IOKit y el contrato de inicio de sesión.
 2. `bash scripts/check-native-assertion.sh --run`: opcional y explícita. Un proceso de prueba de vida corta usa el adaptador real de producción. Cada ciclo comprueba línea base vacía, una única aserción de reposo del sistema (no de pantalla) y ausencia tras liberar. Usa limpieza de respaldo al fallar y no registra un ítem de inicio, no arranca la app y no ordena reposo. No equivale a la prueba de salida forzada de la app.
+3. `bash scripts/test-package-macos.sh`: regresión del artefacto, separada de XCTest. Verifica por SHA-256 la fixture oficial de build 6 y comprueba el rechazo y el reempaquetado de una copia temporal.
+
+### Evidencia de v0.4.0 (build 6)
+
+- En un Air con macOS 26.3, `unzip` dejó 126 AppleDouble `._*` dentro de `FaroFur.app`; la verificación rechazó `Sparkle.framework` por contenidos no sellados. `ditto -x -k` sí extrajo una copia válida. SHA-256 del ZIP oficial: `434bdfc8cf2b46f652b53b3702c6bc9617ec2225d2e7c9bcffc4d50c33bc0a55`.
+- En fase 1 (macOS 26.1), el script rechazó esa fixture con `unzip` por AppleDouble interno. El ZIP de prueba creado desde la extracción limpia de `ditto` pasó ambos extractores con symlinks intactos, cero `._*` internos y Developer ID, `codesign --verify --deep --strict`, Gatekeeper y ticket válidos. No se publicó ese ZIP de prueba.
+
+### Candidata 0.4.1 (build 7)
+
+- **Control de entrega:** ejecutar CI y la regresión de artefacto. Sobre el ZIP definitivo exigir dos extracciones independientes (`unzip` y `ditto -x -k`) con los mismos controles de la fase 1. Registrar SHA-256, tamaño, firmas Sparkle del ZIP y del catálogo de prueba, URL exacta e identidad y versiones; no sustituir los bytes firmados.
+- **Pendiente, prueba física autorizada por separado:** en una Mac de prueba con la build 5 firmada, usar el catálogo aislado, sin cambiar el canal público. Confirmar que el panel ofrece la build 7, que solo se instala tras aceptar y que, tras relanzar, muestra `0.4.1` (build 7), conserva preferencias e ítem de inicio y no reactiva por sí sola la solicitud de mantener despierta la Mac. Registrar entorno, resultados y cualquier rechazo. La validación del ZIP no demuestra esta actualización; no promover sin esa evidencia.
 
 ### Evidencia física inicial de la 0.4.0 experimental (build 5)
 

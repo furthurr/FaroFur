@@ -10,6 +10,8 @@ FaroFur es una app nativa de la barra de menús de macOS. Evita el **reposo por 
 
 La versión y el número de compilación se muestran debajo del nombre de la app en el panel. Las compilaciones locales sin canal firmado solo ofrecen un enlace de descarga.
 
+El ZIP de `v0.4.0` (build 6) podía dejar archivos AppleDouble en `Sparkle.framework` al extraer con `unzip`, lo que invalidaba la copia extraída. Para `v0.4.1` (build 7), el [flujo obligatorio de distribución](docs/distribucion.md#fase-1--planeación-y-reglas-preventivas-del-zip-macos) valida el mismo ZIP con `unzip` y `ditto` antes de calcular su SHA-256 y firmarlo para Sparkle. La candidata no cambia el canal público: la [prueba física de actualización 5→7](docs/validacion.md#candidata-041-build-7) sigue pendiente.
+
 ## Requisitos y compilación
 
 - **Aplicación:** macOS 13.0 o posterior como objetivo provisional; binario Release universal (`arm64` y `x86_64`). Se confirmó el funcionamiento básico de v0.3.0 tras instalarla manualmente en una Mac Intel; la versión de macOS no quedó registrada. Consulta la [matriz de compatibilidad](docs/validacion.md#matriz-de-compatibilidad) para ver qué sigue pendiente.

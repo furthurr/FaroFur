@@ -1,5 +1,11 @@
 # Cambios de FaroFur
 
+## 0.4.1 — 2026-12-22
+
+- Corrige el empaquetado macOS: el ZIP de build 6 dejaba metadatos AppleDouble dentro de Sparkle al extraer con `unzip`, invalidando la firma de la copia extraída.
+- Exige comprobar el mismo ZIP definitivo por separado con `unzip` y `ditto`, con symlinks intactos, sin AppleDouble internos y con firma Developer ID, Gatekeeper y ticket válidos antes de firmar los bytes finales para Sparkle.
+- Build 7 candidata, sin cambios en la lógica de FaroFur ni en el canal público. Pendiente la actualización física desde build 5 antes de promoverla a estable.
+
 ## 0.4.0-experimental.2 — 2026-12-22
 
 - Corrige el estado con la tapa abierta: si el override de tapa cerrada aún no está confirmado, ya no se presenta como error mientras la protección por inactividad sí está activa. Con la tapa cerrada o desconocida, el fallo sigue visible; igual que una restauración no confirmada.
