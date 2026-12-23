@@ -9,15 +9,21 @@ settings:
     SWIFT_VERSION: "6.0"
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
-    MARKETING_VERSION: "0.2.1"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "0.3.0"
+    CURRENT_PROJECT_VERSION: "4"
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.0
 targets:
   FaroFur:
     type: application
     platform: macOS
     sources:
       - path: FaroFur
-        excludes: [Info.plist]
+        excludes: [Info.plist, Icon.avif, Icon.png]
+    dependencies:
+      - package: Sparkle
     settings:
       base:
         INFOPLIST_FILE: FaroFur/Info.plist

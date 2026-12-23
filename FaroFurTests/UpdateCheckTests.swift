@@ -2,6 +2,27 @@ import Foundation
 import XCTest
 
 final class UpdateCheckTests: XCTestCase {
+    func testInstalledVersionComesFromBundleMetadata() throws {
+        let version = try XCTUnwrap(InstalledVersion(info: [
+            "CFBundleShortVersionString": "0.2.1", "CFBundleVersion": "3"
+        ]))
+        XCTAssertEqual(version.number, "0.2.1")
+        XCTAssertEqual(version.build, "3")
+        XCTAssertNil(InstalledVersion(info: ["CFBundleVersion": "3"]))
+        XCTAssertNil(InstalledVersion(info: ["CFBundleShortVersionString": "0.2.1"])?.build)
+    }
+
+    func testSignedChannelRequiresPublicKeyAndHTTPSFeed() {
+        let feed = "https://updates.example.org/appcast.xml"
+        let key = Data(repeating: 1, count: 32).base64EncodedString()
+        XCTAssertTrue(SignedUpdateChannel.isConfigured(info: ["SUFeedURL": feed, "SUPublicEDKey": key]))
+        XCTAssertFalse(SignedUpdateChannel.isConfigured(info: ["SUFeedURL": feed]))
+        XCTAssertFalse(SignedUpdateChannel.isConfigured(info: ["SUFeedURL": feed, "SUPublicEDKey": "$(KEY)"]))
+        XCTAssertFalse(SignedUpdateChannel.isConfigured(info: [
+            "SUFeedURL": "http://updates.example.org/appcast.xml", "SUPublicEDKey": key
+        ]))
+    }
+
     func testVersionComparisonGreaterSmallerAndEqual() throws {
         let v010 = try XCTUnwrap(SemanticVersion(string: "0.1.0"))
         let v020 = try XCTUnwrap(SemanticVersion(string: "0.2.0"))
@@ -74,6 +95,14 @@ final class UpdateCheckTests: XCTestCase {
     func testMalformedJSONHasNoRelease() {
         XCTAssertNil(GitHubLatestRelease.parse(data: Data(#"{"name":"x"}"#.utf8)))
         XCTAssertNil(GitHubLatestRelease.parse(data: Data("not json".utf8)))
+    }
+
+    func testManualFallbackDoesNotOpenUnofficialReleaseURL() throws {
+        for url in ["file:///tmp/v0.2.0", "https://example.org/v0.2.0", "https://github.com/other/repo/releases/tag/v0.2.0"] {
+            let json = try JSONSerialization.data(withJSONObject: ["tag_name": "v0.2.0", "html_url": url])
+            let release = try XCTUnwrap(GitHubLatestRelease.parse(data: json))
+            XCTAssertNil(release.htmlURL)
+        }
     }
 
     func testNoUpdateWhenRemoteIsSameOrOlder() {

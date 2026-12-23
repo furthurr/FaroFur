@@ -11,11 +11,20 @@
 - Sonda IOKit: 50 ciclos satisfactorios. Una sola `PreventUserIdleSystemSleep` del proceso de prueba, ninguna de pantalla y cero tras cada liberación.
 - Evidencia generada bajo `.build/ci.*/` (logs y `.xcresult`) y `.build/native.*/result.log`. No se abrió la app, no se cambió la configuración del equipo y no se ejecutó el flujo de GitHub.
 
+### Evidencia de v0.3.0 (compilación 4)
+
+- `bash scripts/ci.sh`: 42 pruebas XCTest sin fallos; aplicación y framework Sparkle compilados para `arm64` y `x86_64`.
+- Gatekeeper aceptó el `.app` exportado como **Notarized Developer ID**. Después de extraer el ZIP definitivo se verificaron de nuevo la firma y el ticket con `codesign` y `stapler`.
+- En macOS 26.1, un controlador de prueba en una copia aislada con compilación 3 consultó un catálogo local firmado. Sparkle descargó el ZIP definitivo, instaló la compilación 4 y relanzó FaroFur. Al cambiar un byte del ZIP, Sparkle rechazó la descarga y dejó instalada la compilación 3.
+- Esa prueba aislada verificó el motor de Sparkle, no la interacción con el panel en otra Mac, la URL pública del catálogo ni la conservación de preferencias e ítems de inicio tras una actualización real entre dos releases públicas. La instalación en Aplicaciones no se reemplazó durante esa prueba.
+- En una prueba posterior, el usuario confirmó que el ZIP de distribución de v0.3.0 funcionó tras la instalación manual en una Mac Intel. No se registraron el modelo, la versión de macOS ni los controles probados; el resultado no valida Sparkle ni el protocolo de reposo en Intel.
+
 ## Matriz de compatibilidad
 
 | Entorno | Evidencia requerida |
 | --- | --- |
 | Apple Silicon, macOS 26.1 | CI local y sonda IOKit; pendiente protocolo físico y de interfaz. |
+| Intel, versión de macOS no registrada | Instalación manual y funcionamiento básico de v0.3.0 reportados por el usuario; pendiente validación detallada. |
 | Intel, macOS 13.x | Binario `x86_64` compilado; pendiente ejecutar la app en esa combinación si se admite. |
 | Apple Silicon, macOS 13.x | Mínimo de compilación declarado; pendiente ejecutar en versión mínima y revisar IOPS, UI y SMAppService. |
 | Sistemas recientes e Intel admitidos | Antes de distribuir, probar la versión más reciente admitida para cada arquitectura que se anuncie. |

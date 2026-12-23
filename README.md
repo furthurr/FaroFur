@@ -2,19 +2,27 @@
 
 FaroFur es una app nativa de la barra de menús de macOS. Evita el **reposo por inactividad de la Mac**, sin impedir el protector de pantalla, el apagado del monitor ni el bloqueo. No mueve el puntero, no desbloquea la sesión y no configura ni comprueba SSH, Tailscale o ChatGPT. El faro verde informa sobre energía, no sobre conectividad.
 
+## Instalación y actualización
+
+1. Descarga el ZIP de macOS desde [GitHub Releases](https://github.com/furthurr/FaroFur/releases). El paquete de distribución de **v0.3.0** está firmado con Developer ID y notarizado por Apple; sirve para Apple Silicon e Intel.
+2. Descomprime el ZIP. Si FaroFur está abierto, ciérralo desde el icono de la barra de menús. Copia `FaroFur.app` a **Aplicaciones** y ábrelo desde allí.
+3. Si vienes de **v0.2.1 o anterior**, instala manualmente `v0.3.0` con este procedimiento una última vez. A partir de la versión con el canal firmado, pulsa el faro → **Buscar actualizaciones** y confirma la instalación cuando haya una versión nueva. FaroFur volverá a abrirse al terminar.
+
+La versión y el número de compilación se muestran debajo del nombre de la app en el panel. Las compilaciones locales sin canal firmado solo ofrecen un enlace de descarga.
+
 ## Requisitos y compilación
 
-- **Aplicación:** macOS 13.0 o posterior como objetivo provisional; binario Release universal (`arm64` y `x86_64`). Compilar para una arquitectura no equivale a haberla probado en ese equipo.
-- **Construcción de referencia:** Xcode 26.1. El proyecto y esquema compartido están incluidos; no hay gestores de paquetes ni dependencias que instalar.
+- **Aplicación:** macOS 13.0 o posterior como objetivo provisional; binario Release universal (`arm64` y `x86_64`). Se confirmó el funcionamiento básico de v0.3.0 tras instalarla manualmente en una Mac Intel; la versión de macOS no quedó registrada. Consulta la [matriz de compatibilidad](docs/validacion.md#matriz-de-compatibilidad) para ver qué sigue pendiente.
+- **Construcción de referencia:** Xcode 26.1. El proyecto y esquema compartido están incluidos. Xcode descarga Sparkle 2.11.0 con Swift Package Manager la primera vez.
 - **Pruebas automatizadas:** macOS 14 o posterior para el binario XCTest con este SDK, y un equipo compatible con el Xcode usado para construir. El destino de la app sigue en 13.0.
 
 ```sh
 bash scripts/ci.sh
 ```
 
-El comando compila Debug y Release, corre XCTest sin hospedar las pruebas en la app, y comprueba que Release es universal y tiene `LSUIElement` y el mínimo esperado. Guarda logs y un `.xcresult` en `.build/`; no registra el programa en Ítems de inicio ni lo ejecuta. También se puede abrir `FaroFur.xcodeproj` y elegir el esquema `FaroFur`. Si se cambia la estructura del proyecto, `xcodegen generate` regenera el `.xcodeproj` desde `project.yml` (herramienta opcional de edición; no es necesaria para compilar).
+El comando compila Debug y Release, corre XCTest sin hospedar las pruebas en la app y comprueba que Release y Sparkle son universales, así como `LSUIElement` y el mínimo de macOS de FaroFur. Guarda logs y un `.xcresult` en `.build/`; no registra el programa en Ítems de inicio ni lo ejecuta. También se puede abrir `FaroFur.xcodeproj` y elegir el esquema `FaroFur`. Si se cambia la estructura del proyecto, `xcodegen generate` regenera el `.xcodeproj` desde `project.yml` (herramienta opcional de edición; no es necesaria para compilar).
 
-Para **instalación interna deliberada**, construye en Xcode con firma local («Sign to Run Locally»), cierra cualquier copia que esté en ejecución, copia `FaroFur.app` a Aplicaciones y ábrela desde ahí. El artefacto de CI no es un instalador firmado para distribución. Si macOS no permite abrir la app, no cambies Gatekeeper ni retires la cuarentena; utiliza una compilación interna autorizada o espera un paquete firmado y notarizado.
+Para **instalación interna deliberada**, construye en Xcode con una identidad Apple de desarrollo o distribución que permita cargar el framework de Sparkle con Hardened Runtime. Cierra cualquier copia que esté en ejecución, copia `FaroFur.app` a Aplicaciones y ábrela desde ahí. El artefacto de CI no es un instalador firmado para distribución. Si macOS no permite abrir la app, no cambies Gatekeeper ni retires la cuarentena; utiliza una compilación interna autorizada o espera un paquete firmado y notarizado.
 
 ## Uso
 
@@ -31,7 +39,9 @@ Pulsa el faro en la barra de menús para abrir el panel. **Mantener activa la Ma
 - **Solo con corriente** está activado de inicio. Desconectar la corriente pausa la aserción sin parar el plazo.
 - **Permitir reposo con batería baja** está activado de inicio. Con batería interna, pausa al 20 % o menos y reanuda al 25 % o al volver la corriente, si no queda otra restricción. No ordena el reposo. Una lectura desconocida solo detiene la aserción si se necesita para aplicar una regla. UPS se trata como fuente desconocida hasta validación.
 - **Iniciar al abrir sesión** solicita a macOS abrir FaroFur en segundo plano al iniciar sesión, **sin desplegar el panel ni volver a mantener activa la Mac**. Si pide aprobación, se gestiona en Ajustes del Sistema → General → Ítems de inicio. FaroFur no solicita el registro hasta que pulses ese control.
-- **Acerca de FaroFur ↗** abre el repositorio público en el navegador. **Buscar actualizaciones** consulta la última release en GitHub solo al pulsarlo (sin sondeo en segundo plano) y avisa si hay una versión nueva, con un enlace para abrir la release; no descarga ni instala nada automáticamente. **Cerrar FaroFur** termina la app y libera la aserción; cerrar el panel solamente no la libera.
+- Debajo de **FaroFur** aparece la **versión y el número de compilación instalados**. **Acerca de FaroFur ↗** abre el repositorio público en el navegador.
+- **Buscar actualizaciones** solo consulta al pulsarlo. En una compilación con el [canal firmado habilitado](docs/distribucion.md#actualizaciones-desde-la-app), FaroFur puede descargar e instalar una versión nueva tras tu confirmación y volver a abrirse. Las compilaciones sin ese canal siguen ofreciendo el enlace a GitHub para actualizar manualmente.
+- **Cerrar FaroFur** termina la app y libera la aserción; cerrar el panel solamente no la libera.
 
 ## Consumo, diagnóstico y retirada
 
@@ -43,9 +53,18 @@ Para desinstalar: desactiva **Iniciar al abrir sesión** si estaba activado, cie
 
 ## Documentación del proyecto
 
-Este es el prototipo `0.1.0`, publicado en GitHub como primera release. Aún no hay una licencia decidida; sin `LICENSE` en el repositorio, todos los derechos quedan reservados por defecto.
-
 - [Índice de documentación](docs/README.md): decisiones técnicas, validación y distribución.
 - [Arquitectura](.architecture/README.md): componentes, ciclo de vida de una sesión y persistencia.
 - [Navegación del código](.navigator/ai-context.md): punto de entrada, módulos y pruebas.
 - [Historial de cambios](CHANGELOG.md).
+
+## Autor
+
+[Pedro G. V. @furthurr](https://github.com/furthurr)
+
+- **GitHub:** [https://github.com/furthurr](https://github.com/furthurr)
+- **Email:** [pedrogvas@gmail.com](mailto:pedrogvas@gmail.com)
+
+## Licencia
+
+[MIT](LICENSE)

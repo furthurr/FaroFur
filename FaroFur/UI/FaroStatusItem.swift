@@ -9,13 +9,15 @@ final class FaroStatusItem: NSObject, NSPopoverDelegate {
     private let badge = MenuBadge()
     private let session: SessionController
     private let login: LoginController
+    private let updates: SparkleUpdates?
     private let retry: () -> Void
     private var observation: AnyCancellable?
     private var refreshQueued = false
 
-    init(session: SessionController, login: LoginController, retry: @escaping () -> Void) {
+    init(session: SessionController, login: LoginController, updates: SparkleUpdates?, retry: @escaping () -> Void) {
         self.session = session
         self.login = login
+        self.updates = updates
         self.retry = retry
         super.init()
 
@@ -69,6 +71,7 @@ final class FaroStatusItem: NSObject, NSPopoverDelegate {
         let host = NSHostingController(rootView: ControlPanel(
             session: session,
             login: login,
+            updates: updates,
             retry: retry,
             dismiss: { [weak self] in self?.popover.performClose(nil) },
             quit: { NSApp.terminate(nil) }

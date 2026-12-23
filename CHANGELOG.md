@@ -1,5 +1,10 @@
 # Cambios de FaroFur
 
+## 0.3.0 — 2026-12-22
+
+- El panel muestra la versión y el número de compilación instalados.
+- Las compilaciones con el canal firmado pueden instalar actualizaciones desde el panel, tras la confirmación del usuario. Las compilaciones sin ese canal mantienen la descarga manual.
+
 ## 0.2.1 — 2026-12-22
 
 - Corrige «Iniciar al abrir sesión»: si macOS todavía no encuentra el ítem, FaroFur permite solicitar el registro desde el interruptor en vez de bloquearlo.

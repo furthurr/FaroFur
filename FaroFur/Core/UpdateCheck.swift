@@ -1,5 +1,30 @@
 import Foundation
 
+struct InstalledVersion: Equatable {
+    let number: String
+    let build: String?
+
+    init?(info: [String: Any]) {
+        guard let number = info["CFBundleShortVersionString"] as? String,
+              !number.isEmpty else { return nil }
+        self.number = number
+        let build = info["CFBundleVersion"] as? String
+        self.build = build.flatMap { $0.isEmpty ? nil : $0 }
+    }
+}
+
+enum SignedUpdateChannel {
+    static func isConfigured(info: [String: Any]) -> Bool {
+        guard let url = info["SUFeedURL"] as? String,
+              let feed = URLComponents(string: url),
+              feed.scheme == "https", let host = feed.host, !host.isEmpty,
+              feed.user == nil, feed.password == nil,
+              let key = info["SUPublicEDKey"] as? String,
+              Data(base64Encoded: key)?.count == 32 else { return false }
+        return true
+    }
+}
+
 /// Semantic version used only to decide whether a published release is newer
 /// than the installed app.
 ///
@@ -103,8 +128,13 @@ struct GitHubLatestRelease: Equatable, Sendable {
     static func parse(data: Data) -> GitHubLatestRelease? {
         guard let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let tag = object["tag_name"] as? String, !tag.isEmpty else { return nil }
+        // The manual fallback can open GitHub releases, not arbitrary URL schemes.
         let html = (object["html_url"] as? String).flatMap(URL.init(string:))
-        return GitHubLatestRelease(tagName: tag, htmlURL: html)
+        let releaseURL = html.flatMap { url in
+            url.scheme == "https" && url.host == "github.com" &&
+                url.path.hasPrefix("/furthurr/FaroFur/releases/tag/") ? url : nil
+        }
+        return GitHubLatestRelease(tagName: tag, htmlURL: releaseURL)
     }
 }
 

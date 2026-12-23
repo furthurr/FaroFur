@@ -3,6 +3,7 @@ import SwiftUI
 struct ControlPanel: View {
     @ObservedObject var session: SessionController
     @ObservedObject var login: LoginController
+    let updates: SparkleUpdates?
     let retry: () -> Void
     let dismiss: () -> Void
     let quit: () -> Void
@@ -23,6 +24,7 @@ struct ControlPanel: View {
 
     // Official public repository.
     private static let repositoryURL = URL(string: "https://github.com/furthurr/FaroFur")!
+    private static let installedVersion = InstalledVersion(info: Bundle.main.infoDictionary ?? [:])
     private let panelWidth: CGFloat = 348
     private let spacing: CGFloat = 12
 
@@ -66,6 +68,15 @@ struct ControlPanel: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("FaroFur").font(.headline).accessibilityAddTraits(.isHeader)
                     .accessibilityFocused($headingFocused)
+                if let version = Self.installedVersion {
+                    if let build = version.build {
+                        Text("Versión \(version.number) (compilación \(build))")
+                            .font(.caption).foregroundStyle(.secondary)
+                    } else {
+                        Text("Versión \(version.number)")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
                 // The hosting view (and thus this timeline) only exists while the popover is open.
                 TimelineView(.everyMinute) { _ in
                     VStack(alignment: .leading, spacing: 3) {
@@ -162,10 +173,14 @@ struct ControlPanel: View {
         VStack(alignment: .leading, spacing: 8) {
             Button("Acerca de FaroFur ↗") { openURL(Self.repositoryURL) }
                 .accessibilityHint("Abre el repositorio de FaroFur en el navegador.")
-            Button("Buscar actualizaciones", action: checkForUpdates)
-                .disabled(updateState.isChecking)
-                .accessibilityHint("Consulta GitHub solo al pulsar para saber si hay una versión nueva.")
-            updateStatus
+            if let updates {
+                InstallUpdatesButton(updates: updates, dismiss: dismiss)
+            } else {
+                Button("Buscar actualizaciones", action: checkForUpdates)
+                    .disabled(updateState.isChecking)
+                    .accessibilityHint("Consulta GitHub solo al pulsar para saber si hay una versión nueva.")
+                updateStatus
+            }
             Button("Cerrar FaroFur", action: quit)
                 .keyboardShortcut("q", modifiers: .command)
         }
@@ -203,8 +218,11 @@ struct ControlPanel: View {
         Task { @MainActor in
             updateState = .checking
             // The installed version comes from the bundle, never hardcoded.
-            let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.0.0"
-            let outcome = await UpdateChecker().check(currentVersion: currentVersion)
+            guard let version = Self.installedVersion else {
+                updateState = .failed
+                return
+            }
+            let outcome = await UpdateChecker().check(currentVersion: version.number)
             switch outcome {
             case .upToDate:
                 updateState = .upToDate
@@ -214,6 +232,20 @@ struct ControlPanel: View {
                 updateState = .failed
             }
         }
+    }
+}
+
+private struct InstallUpdatesButton: View {
+    @ObservedObject var updates: SparkleUpdates
+    let dismiss: () -> Void
+
+    var body: some View {
+        Button("Buscar actualizaciones") {
+            dismiss()
+            updates.checkForUpdates()
+        }
+        .disabled(!updates.canCheckForUpdates)
+        .accessibilityHint("Busca una versión nueva y te permite instalarla desde FaroFur.")
     }
 }
 

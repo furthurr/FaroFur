@@ -25,6 +25,8 @@ xcodebuild "${common[@]}" -configuration Debug -parallel-testing-enabled NO \
 
 app="$root/.build/xcode/Build/Products/Release/FaroFur.app"
 xcrun lipo "$app/Contents/MacOS/FaroFur" -verify_arch arm64 x86_64
+xcrun lipo "$app/Contents/Frameworks/Sparkle.framework/Sparkle" -verify_arch arm64 x86_64
+test -s "$app/Contents/Resources/Sparkle-LICENSE.txt"
 plutil -extract LSUIElement raw -expect bool "$app/Contents/Info.plist" | grep -qx true
 plutil -extract LSMinimumSystemVersion raw "$app/Contents/Info.plist" | grep -qx '13.0'
-printf '\nRelease universal (arm64/x86_64), LSUIElement y macOS 13.0 verificados.\n'
+printf '\nRelease y Sparkle universales (arm64/x86_64), LSUIElement y macOS 13.0 verificados.\n'

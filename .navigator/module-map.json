@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T16:50:29Z",
+  "generated_at": "2026-12-22T23:53:57Z",
   "root": ".",
   "modules": [
     {
@@ -17,31 +17,31 @@
       "id": "core",
       "name": "Control y políticas",
       "path": "FaroFur/Core",
-      "responsibility": "Reconcilia solicitudes, plazos y restricciones de energía; administra preferencias e inicio de sesión a través de contratos.",
+      "responsibility": "Gestiona energía, plazos, preferencias, inicio de sesión y la comprobación manual de versiones.",
       "kind": "lib",
       "tech": ["Swift", "Foundation", "Combine"],
-      "entrypoints": ["FaroFur/Core/SessionController.swift", "FaroFur/Core/LoginController.swift"],
+      "entrypoints": ["FaroFur/Core/SessionController.swift", "FaroFur/Core/LoginController.swift", "FaroFur/Core/UpdateCheck.swift"],
       "depends_on": []
     },
     {
       "id": "platform",
       "name": "Adaptadores macOS",
       "path": "FaroFur/Platform",
-      "responsibility": "Adapta aserciones y fuentes de energía de IOKit y el registro gestionado por SMAppService.",
+      "responsibility": "Adapta la energía de IOKit, el inicio de sesión de SMAppService y la instalación interactiva de Sparkle.",
       "kind": "lib",
-      "tech": ["Swift", "IOKit", "ServiceManagement"],
-      "entrypoints": ["FaroFur/Platform/NativePower.swift", "FaroFur/Platform/SystemLoginService.swift"],
+      "tech": ["Swift", "IOKit", "ServiceManagement", "Sparkle"],
+      "entrypoints": ["FaroFur/Platform/NativePower.swift", "FaroFur/Platform/SystemLoginService.swift", "FaroFur/Platform/SparkleUpdates.swift"],
       "depends_on": ["core"]
     },
     {
       "id": "ui",
       "name": "Barra de menús",
       "path": "FaroFur/UI",
-      "responsibility": "Presenta el faro y el panel y traduce las acciones del usuario en operaciones de los controladores.",
+      "responsibility": "Presenta estado, versión instalada y acciones de energía, inicio de sesión y actualización.",
       "kind": "feature",
       "tech": ["AppKit", "SwiftUI"],
       "entrypoints": ["FaroFur/UI/FaroStatusItem.swift", "FaroFur/UI/ControlPanel.swift"],
-      "depends_on": ["core"]
+      "depends_on": ["core", "platform"]
     },
     {
       "id": "tests",
@@ -50,7 +50,7 @@
       "responsibility": "Verifica el núcleo y el adaptador de energía sin alojar las pruebas en la app.",
       "kind": "other",
       "tech": ["XCTest"],
-      "entrypoints": ["FaroFurTests/SessionControllerTests.swift", "FaroFurTests/AdaptersAndTimeTests.swift"],
+      "entrypoints": ["FaroFurTests/SessionControllerTests.swift", "FaroFurTests/AdaptersAndTimeTests.swift", "FaroFurTests/UpdateCheckTests.swift"],
       "depends_on": ["core", "platform"],
       "notes": "Del módulo Platform el target XCTest incluye únicamente NativePower.swift."
     },
@@ -58,7 +58,7 @@
       "id": "validation",
       "name": "Construcción y verificación",
       "path": "scripts",
-      "responsibility": "Ejecuta el build y XCTest, verifica el binario Release y, por separado, permite sondear el adaptador nativo.",
+      "responsibility": "Ejecuta el build y XCTest, comprueba la app universal y Sparkle, y permite sondear IOKit por separado.",
       "kind": "other",
       "tech": ["Bash", "Swift", "Xcode"],
       "entrypoints": ["scripts/ci.sh", "scripts/check-native-assertion.sh"],

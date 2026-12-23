@@ -2,10 +2,10 @@
 
 ## Estado de sincronización
 
-- **Tecnología:** Swift 6, AppKit, SwiftUI, IOKit y ServiceManagement.
-- **Modo:** ligero (`lite`), un producto y un proceso de aplicación.
+- **Tecnología:** Swift 6, AppKit, SwiftUI, IOKit, ServiceManagement y Sparkle 2.11.0.
+- **Modo:** ligero (`lite`), una app de barra de menús con componentes de instalación de Sparkle.
 - **Última actualización:** 2026-12-22, a partir del árbol local.
-- **Baseline Git:** no verificable; el repositorio aún no tiene commits.
+- **Baseline Git:** pendiente; la integración de Sparkle está documentada a partir de cambios locales aún sin commit.
 
 ## Contexto para IA
 
@@ -20,9 +20,10 @@ flowchart LR
     power -->|"Notifica cambios de alimentación y entrega lecturas"| farofur
     farofur -->|"Consulta y cambia el registro de inicio de sesión a petición"| login["macOS · ServiceManagement"]
     farofur -->|"Lee y escribe preferencias locales"| prefs["macOS · UserDefaults"]
+    farofur -->|"Consulta el catálogo y descarga el ZIP tras confirmación"| github["GitHub · catálogo y releases"]
 ```
 
-La app no necesita backend, helper ni LaunchAgent, y no comprueba si otros servicios son accesibles. Su único uso de red es la comprobación manual de actualizaciones: al pulsar **Buscar actualizaciones** en el panel consulta la última release pública en GitHub (`FaroFur/Core/UpdateCheck.swift`), sin sondeo en segundo plano, telemetría ni instalación automática. `LSUIElement` declara el tipo de aplicación que corre sin icono en el Dock: [`Info.plist:25–26`](../FaroFur/Info.plist#L25-L26).
+FaroFur no necesita un backend propio ni comprueba si otros servicios son accesibles. Al pulsar **Buscar actualizaciones**, [`SparkleUpdates.swift:11–22`](../FaroFur/Platform/SparkleUpdates.swift#L11-L22) activa el flujo interactivo de Sparkle si el canal firmado está configurado. Sparkle valida el catálogo y el ZIP, instala tras la confirmación y relanza la app. Sin canal, [`UpdateCheck.swift`](../FaroFur/Core/UpdateCheck.swift) consulta la última release pública en GitHub y ofrece un enlace de instalación manual. [`Info.plist:29–44`](../FaroFur/Info.plist#L29-L44) define las comprobaciones de firma y desactiva la búsqueda e instalación automáticas en segundo plano. `LSUIElement` mantiene la app fuera del Dock.
 
 ## Responsabilidades y dependencias
 
@@ -32,7 +33,8 @@ La app no necesita backend, helper ni LaunchAgent, y no comprueba si otros servi
 | Presentación → Core | [`FaroStatusItem.swift:16–52`](../FaroFur/UI/FaroStatusItem.swift#L16-L52) monta el icono y observa la sesión. [`FaroStatusItem.swift:61–87`](../FaroFur/UI/FaroStatusItem.swift#L61-L87) crea y desmonta el panel SwiftUI. [`ControlPanel.swift:81–109`](../FaroFur/UI/ControlPanel.swift#L81-L109) envía acciones al controlador; [`StatusAppearance.swift:4–29`](../FaroFur/UI/StatusAppearance.swift#L4-L29) traduce el estado a color y símbolo. |
 | Core | [`SessionController.swift:55–87`](../FaroFur/Core/SessionController.swift#L55-L87) concentra el estado en `MainActor`, con dependencias inyectadas. [`PowerPolicy.swift:36–73`](../FaroFur/Core/PowerPolicy.swift#L36-L73) calcula restricciones y define el contrato de aserción; [`Timing.swift:3–31`](../FaroFur/Core/Timing.swift#L3-L31) define el reloj y su implementación. |
 | Platform → contratos de Core | [`NativePower.swift:6–44`](../FaroFur/Platform/NativePower.swift#L6-L44) adapta `IOPMAssertion`; [`NativePower.swift:105–138`](../FaroFur/Platform/NativePower.swift#L105-L138) observa energía en el *run loop* principal. [`SystemLoginService.swift:3–19`](../FaroFur/Platform/SystemLoginService.swift#L3-L19) adapta `SMAppService.mainApp`. |
-| XCTest | [`project.yml:27–38`](../project.yml#L27-L38) compila las fuentes de Core y `NativePower.swift` junto con las pruebas. No carga la app ni verifica por sí solo el panel o el registro real de ítems de inicio. |
+| Actualizaciones | [`SparkleUpdates.swift:5–23`](../FaroFur/Platform/SparkleUpdates.swift#L5-L23) adapta el actualizador estándar de Sparkle; `FaroFurApp.swift` lo inyecta en el panel. `UpdateCheck.swift` lee la versión instalada, comprueba la configuración del canal y mantiene la consulta manual de GitHub como alternativa. |
+| XCTest | [`project.yml`](../project.yml) compila las fuentes de Core y `NativePower.swift` junto con las pruebas. No carga la app ni verifica por sí solo el panel, el registro de ítems de inicio o una actualización real. |
 
 ## Flujo de una sesión
 
@@ -54,6 +56,6 @@ La app no necesita backend, helper ni LaunchAgent, y no comprueba si otros servi
 
 - **Compatibilidad real:** el mínimo de compilación y el binario universal no demuestran comportamiento en Intel ni macOS 13. El [protocolo de validación](../docs/validacion.md) separa resultados históricos, sonda y pruebas de hardware/UX pendientes.
 - **Alimentación:** el comportamiento ante IOPS sin observación o UPS es conservador. Hace falta una prueba real para caracterizar esos escenarios; no implica que haya una aserción de pantalla ni un fallo de red.
-- **Identidad de la app:** el ID del prototipo está en [`project.yml:23–26`](../project.yml#L23-L26). Cambiarlo afecta preferencias e ítems de inicio; resolverlo antes de probar una actualización instalada o distribuir. Véase el [plan de distribución](../docs/distribucion.md).
+- **Identidad de la app:** conserva `org.farofur.prototype` de [`project.yml`](../project.yml) en el canal existente. Cambiarlo afectaría las preferencias, los ítems de inicio y la coincidencia con el identificador del catálogo firmado. Véase la [guía de distribución](../docs/distribucion.md).
 
 Para encontrar archivos usa el [mapa auxiliar del Navigator](../.navigator/module-map.json). El [índice de documentación](../docs/README.md) separa uso, decisiones, validación y distribución.

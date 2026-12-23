@@ -19,32 +19,37 @@
 		6428BE94427448E3D4C799E2 /* FaroFurApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A55AE2B46F526D4DCC4076FC /* FaroFurApp.swift */; };
 		70C5BC1459683C1FC12AE1F0 /* SystemLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 200CA22AC74ACB39891C474E /* SystemLoginService.swift */; };
 		927180F67C56CF1163D475C9 /* NativePower.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72E2649DD7CB54AAB3353A9 /* NativePower.swift */; };
-		9A8B7C6D5E4F302112345679 /* UpdateCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8B7C6D5E4F302112345678 /* UpdateCheck.swift */; };
-		9A8B7C6D5E4F30211234567A /* UpdateCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8B7C6D5E4F302112345678 /* UpdateCheck.swift */; };
-		9A8B7C6D5E4F30211234567C /* UpdateCheckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A8B7C6D5E4F30211234567B /* UpdateCheckTests.swift */; };
 		92DE8F965F5C03D53F5AAA63 /* StatusAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED7C4CC5048E684AE4E8F4BA /* StatusAppearance.swift */; };
 		99BBCD9427DA7103911E6A50 /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */; };
 		A559BED90206B9AED33E4B31 /* Timing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79CCEE67C10EEE964FBA20AC /* Timing.swift */; };
 		A9939AF284FC60D0EABBAF78 /* LoginController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C741401BA4E33A0427CF17B5 /* LoginController.swift */; };
+		A9EB65E67A468740F9527B69 /* SparkleUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1957B20F2B08B4532FA27BC0 /* SparkleUpdates.swift */; };
+		AC7A60CDA83AB2197D0F8E04 /* UpdateCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2283096B4283462D65D3292C /* UpdateCheck.swift */; };
 		ADCF53025E29E985D08A5422 /* PowerPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A21C90F541C3E4891BC39F9 /* PowerPolicy.swift */; };
+		C0535C509BC671456CE36DCE /* Sparkle-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 2FC658AE462A8F2ACB63A815 /* Sparkle-LICENSE.txt */; };
+		DB5A1ADE0DDC900B8A46B904 /* UpdateCheckTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C20834F264DFD57A2E6ACDA /* UpdateCheckTests.swift */; };
 		DBD8CBDA3F0EF3449F2A35FE /* Preferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = 838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */; };
 		ED70ED8BE710B7B10664245C /* AdaptersAndTimeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AB750E1B8240A3A0A62EBB7 /* AdaptersAndTimeTests.swift */; };
+		EDD3725057545D8D97B68329 /* UpdateCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2283096B4283462D65D3292C /* UpdateCheck.swift */; };
+		FBA63D053E7C3D9A080197EB /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 81CD8BC47D195E2D5595C0DE /* Sparkle */; };
 		FFE9EF0ACAB072236C70AD3A /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		13C2B3D51ECA99535D119D9A /* FaroStatusItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaroStatusItem.swift; sourceTree = "<group>"; };
+		1957B20F2B08B4532FA27BC0 /* SparkleUpdates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkleUpdates.swift; sourceTree = "<group>"; };
 		200CA22AC74ACB39891C474E /* SystemLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemLoginService.swift; sourceTree = "<group>"; };
+		2283096B4283462D65D3292C /* UpdateCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheck.swift; sourceTree = "<group>"; };
+		2FC658AE462A8F2ACB63A815 /* Sparkle-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sparkle-LICENSE.txt"; sourceTree = "<group>"; };
 		3AB750E1B8240A3A0A62EBB7 /* AdaptersAndTimeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdaptersAndTimeTests.swift; sourceTree = "<group>"; };
 		4FDD5D6B7AD7D08F80BE97F1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		544B82D68145CB9D866ED880 /* FaroFurTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FaroFurTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A21C90F541C3E4891BC39F9 /* PowerPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PowerPolicy.swift; sourceTree = "<group>"; };
 		5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionController.swift; sourceTree = "<group>"; };
+		6C20834F264DFD57A2E6ACDA /* UpdateCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheckTests.swift; sourceTree = "<group>"; };
 		79CCEE67C10EEE964FBA20AC /* Timing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timing.swift; sourceTree = "<group>"; };
 		8034E9151A98EB53572C1FB7 /* SessionControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionControllerTests.swift; sourceTree = "<group>"; };
 		838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
-		9A8B7C6D5E4F302112345678 /* UpdateCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheck.swift; sourceTree = "<group>"; };
-		9A8B7C6D5E4F30211234567B /* UpdateCheckTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateCheckTests.swift; sourceTree = "<group>"; };
 		A55AE2B46F526D4DCC4076FC /* FaroFurApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaroFurApp.swift; sourceTree = "<group>"; };
 		C17B33041E7DCCD9B2D93266 /* ControlPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControlPanel.swift; sourceTree = "<group>"; };
 		C741401BA4E33A0427CF17B5 /* LoginController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginController.swift; sourceTree = "<group>"; };
@@ -53,13 +58,24 @@
 		ED7C4CC5048E684AE4E8F4BA /* StatusAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusAppearance.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		0510DEB0974DBA8F5D508E38 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FBA63D053E7C3D9A080197EB /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
 		379B623865EB94A4A8FDD208 /* FaroFurTests */ = {
 			isa = PBXGroup;
 			children = (
 				3AB750E1B8240A3A0A62EBB7 /* AdaptersAndTimeTests.swift */,
 				8034E9151A98EB53572C1FB7 /* SessionControllerTests.swift */,
-				9A8B7C6D5E4F30211234567B /* UpdateCheckTests.swift */,
+				6C20834F264DFD57A2E6ACDA /* UpdateCheckTests.swift */,
 			);
 			path = FaroFurTests;
 			sourceTree = "<group>";
@@ -68,6 +84,7 @@
 			isa = PBXGroup;
 			children = (
 				D72E2649DD7CB54AAB3353A9 /* NativePower.swift */,
+				1957B20F2B08B4532FA27BC0 /* SparkleUpdates.swift */,
 				200CA22AC74ACB39891C474E /* SystemLoginService.swift */,
 			);
 			path = Platform;
@@ -81,7 +98,7 @@
 				838CA89DBE1DE6C58EEC18B0 /* Preferences.swift */,
 				5C8DBCBB2B9EF2EE562F95EF /* SessionController.swift */,
 				79CCEE67C10EEE964FBA20AC /* Timing.swift */,
-				9A8B7C6D5E4F302112345678 /* UpdateCheck.swift */,
+				2283096B4283462D65D3292C /* UpdateCheck.swift */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -109,6 +126,7 @@
 			children = (
 				4FDD5D6B7AD7D08F80BE97F1 /* Assets.xcassets */,
 				A55AE2B46F526D4DCC4076FC /* FaroFurApp.swift */,
+				2FC658AE462A8F2ACB63A815 /* Sparkle-LICENSE.txt */,
 				47854BE83FB50FB23264E944 /* Core */,
 				3E8A42C3624F1DA680CC4944 /* Platform */,
 				DB5F9CF85888E11A410973C3 /* UI */,
@@ -135,6 +153,7 @@
 			buildPhases = (
 				900D1BE21660C35C5BFFAACC /* Sources */,
 				61392DD012B774C72FE3E8CC /* Resources */,
+				0510DEB0974DBA8F5D508E38 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -142,6 +161,7 @@
 			);
 			name = FaroFur;
 			packageProductDependencies = (
+				81CD8BC47D195E2D5595C0DE /* Sparkle */,
 			);
 			productName = FaroFur;
 			productReference = D62632FF66CE7EF064A6A879 /* FaroFur.app */;
@@ -190,6 +210,9 @@
 			);
 			mainGroup = 913D97FC834EB57BEC94D834;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				5409D46FDA12E8E355FF2DC3 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 65A6D6AB2ABC8F46807985D1 /* Products */;
 			projectDirPath = "";
@@ -207,6 +230,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				62C107E7E83AA92B969C33A8 /* Assets.xcassets in Resources */,
+				C0535C509BC671456CE36DCE /* Sparkle-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -225,10 +249,11 @@
 				51883A1F5B0143386645001F /* PowerPolicy.swift in Sources */,
 				03664CCE673A13E7D2D5CD99 /* Preferences.swift in Sources */,
 				FFE9EF0ACAB072236C70AD3A /* SessionController.swift in Sources */,
+				A9EB65E67A468740F9527B69 /* SparkleUpdates.swift in Sources */,
 				92DE8F965F5C03D53F5AAA63 /* StatusAppearance.swift in Sources */,
 				70C5BC1459683C1FC12AE1F0 /* SystemLoginService.swift in Sources */,
 				43E9731F6D3C5388AF66EDC0 /* Timing.swift in Sources */,
-				9A8B7C6D5E4F302112345679 /* UpdateCheck.swift in Sources */,
+				EDD3725057545D8D97B68329 /* UpdateCheck.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -244,8 +269,8 @@
 				99BBCD9427DA7103911E6A50 /* SessionController.swift in Sources */,
 				1A812A81B52C3240B27C28F9 /* SessionControllerTests.swift in Sources */,
 				A559BED90206B9AED33E4B31 /* Timing.swift in Sources */,
-				9A8B7C6D5E4F30211234567A /* UpdateCheck.swift in Sources */,
-				9A8B7C6D5E4F30211234567C /* UpdateCheckTests.swift in Sources */,
+				AC7A60CDA83AB2197D0F8E04 /* UpdateCheck.swift in Sources */,
+				DB5A1ADE0DDC900B8A46B904 /* UpdateCheckTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -288,7 +313,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -307,7 +332,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -371,7 +396,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Manual;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -384,7 +409,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 0.2.1;
+				MARKETING_VERSION = 0.3.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -476,6 +501,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5409D46FDA12E8E355FF2DC3 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		81CD8BC47D195E2D5595C0DE /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5409D46FDA12E8E355FF2DC3 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 0F46EEA5FA86E208CA3BF0EB /* Project object */;
 }

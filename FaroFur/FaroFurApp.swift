@@ -34,7 +34,7 @@ private final class AppDelegate: NSObject, NSApplicationDelegate {
         for name in [Notification.Name.NSSystemClockDidChange, .NSSystemTimeZoneDidChange] {
             NotificationCenter.default.addObserver(self, selector: #selector(civilTimeChanged), name: name, object: nil)
         }
-        statusItem = FaroStatusItem(session: session, login: login) { [weak self] in
+        statusItem = FaroStatusItem(session: session, login: login, updates: SparkleUpdates()) { [weak self] in
             self?.power.start()
             self?.session.retry()
         }
